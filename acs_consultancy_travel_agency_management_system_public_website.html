@@ -1,0 +1,3668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#1B365D" />
+<meta name="description" content="ACS CONSULTANCY - Complete Travel Agency Management System (TAMS) & Tour Booking Portal with exact 1-Person Cost Breakdowns, Invoicing, CRM, Flight, Visa, Umrah & Accounting." />
+<title>ACS CONSULTANCY — Travel Agency & Management System (TAMS)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #1B365D;
+    --navy-dark: #102340;
+    --sky: #00AEEF;
+    --sky-dark: #008EC4;
+    --orange: #FF8C00;
+    --orange-dark: #E07800;
+    --bg: #F4F7FB;
+    --surface: #FFFFFF;
+    --surface-2: #F8FAFC;
+    --text: #0F172A;
+    --muted: #5A6B82;
+    --border: #E2E8F0;
+    --success: #0F9D58;
+    --warning: #D97706;
+    --danger: #DC2626;
+    --shadow: 0 10px 30px rgba(27, 54, 93, 0.08);
+    --shadow-sm: 0 4px 14px rgba(27, 54, 93, 0.05);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0B1320;
+    --surface: #121D30;
+    --surface-2: #182740;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --border: #243552;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+    transition: all 0.18s ease;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(27, 54, 93, 0.22); border-radius: 99px; }
+  [data-theme="dark"] ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); }
+
+  /* Brand Logo Component */
+  .brand-logo-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+    text-decoration: none;
+  }
+  .brand-logo-svg {
+    height: 44px;
+    width: auto;
+    display: block;
+    flex-shrink: 0;
+  }
+  .brand-logo-svg.sm { height: 34px; }
+  .brand-logo-svg.lg { height: 56px; }
+  .brand-custom-img {
+    height: 44px;
+    width: auto;
+    max-width: 190px;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+
+  /* Top Header */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(10px);
+  }
+  .top-header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Mode Segmented Switch */
+  .mode-switch {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .mode-btn {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .mode-btn.active {
+    background: var(--navy);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(27, 54, 93, 0.25);
+  }
+  [data-theme="dark"] .mode-btn.active {
+    background: var(--sky);
+    color: #08121E;
+  }
+
+  .icon-btn {
+    height: 36px;
+    padding: 0 11px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    position: relative;
+  }
+  .icon-btn:hover {
+    border-color: var(--sky);
+    color: var(--sky);
+  }
+  .badge-dot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--orange);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--navy) 0%, #24497D 100%);
+    color: #FFFFFF;
+    padding: 9px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 12px rgba(27, 54, 93, 0.2);
+  }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+  .btn-orange {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+    color: #FFFFFF;
+    padding: 9px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 14px rgba(255, 140, 0, 0.28);
+  }
+  .btn-orange:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+  .btn-sky {
+    background: linear-gradient(135deg, var(--sky) 0%, var(--sky-dark) 100%);
+    color: #FFFFFF;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-sky:hover { filter: brightness(1.06); }
+
+  .btn-outline {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-outline:hover { border-color: var(--sky); color: var(--sky); }
+
+  .btn-danger {
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--danger);
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-danger:hover { background: var(--danger); color: #fff; }
+
+  /* Public Portal Styles */
+  .public-container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+  }
+
+  .hero-banner {
+    background: linear-gradient(125deg, #102340 0%, #1B365D 52%, #0077A8 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .hero-banner::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    bottom: -60px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 140, 0, 0.25), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr;
+    gap: 28px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #FFD29D;
+    margin-bottom: 14px;
+  }
+  .hero-title {
+    font-size: clamp(26px, 3.6vw, 40px);
+    font-weight: 800;
+    line-height: 1.16;
+    margin-bottom: 12px;
+  }
+  .hero-title span { color: var(--orange); }
+  .hero-sub {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 14.5px;
+    max-width: 620px;
+    margin-bottom: 20px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .hero-stat-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 10px 16px;
+  }
+  .hero-stat-num { font-size: 20px; font-weight: 800; color: var(--sky); }
+  .hero-stat-lbl { font-size: 11.5px; color: rgba(255, 255, 255, 0.78); }
+
+  .quick-search-card {
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .quick-search-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--navy);
+  }
+  [data-theme="dark"] .quick-search-card h3 { color: var(--sky); }
+
+  /* Filter & Section Headers */
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 28px 0 16px;
+  }
+  .section-head h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  [data-theme="dark"] .section-head h2 { color: #F8FAFC; }
+  .section-head p { font-size: 13.5px; color: var(--muted); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    align-items: center;
+  }
+  .chip-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .chip-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  [data-theme="dark"] .chip-btn.active {
+    background: var(--sky);
+    color: #08121E;
+    border-color: var(--sky);
+  }
+
+  /* Package Cards Grid */
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 20px;
+  }
+  .pkg-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .pkg-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: var(--sky);
+  }
+  .pkg-banner {
+    height: 112px;
+    padding: 16px 18px;
+    color: #FFFFFF;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .pkg-badge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .pkg-tag {
+    background: rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(4px);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .pkg-body {
+    padding: 16px 18px 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .pkg-title { font-size: 17px; font-weight: 700; margin-bottom: 3px; }
+  .pkg-sub { font-size: 12.5px; color: var(--muted); }
+
+  .pkg-price-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pkg-per-person {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--orange);
+  }
+  .pkg-per-person small {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .pkg-group-meta {
+    text-align: right;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .pkg-group-meta strong { color: var(--text); display: block; font-size: 12.5px; }
+
+  .pkg-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  /* Service Tabs on Public Page */
+  .service-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .service-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Forms & Inputs */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .input, .select, .textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .input:focus, .select:focus, .textarea:focus {
+    border-color: var(--sky);
+    box-shadow: 0 0 0 3px rgba(0, 174, 239, 0.14);
+  }
+  .textarea { min-height: 76px; resize: vertical; }
+
+  /* Admin TAMS Shell */
+  .tams-shell {
+    max-width: 1480px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 256px 1fr;
+    min-height: calc(100vh - 66px);
+  }
+  .tams-sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: sticky;
+    top: 65px;
+    height: calc(100vh - 65px);
+    overflow-y: auto;
+  }
+  .nav-group-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding: 12px 10px 5px;
+  }
+  .tams-nav-btn {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: left;
+  }
+  .tams-nav-btn:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .tams-nav-btn.active {
+    background: rgba(0, 174, 239, 0.13);
+    color: var(--navy);
+    font-weight: 700;
+  }
+  [data-theme="dark"] .tams-nav-btn.active {
+    color: var(--sky);
+    background: rgba(0, 174, 239, 0.16);
+  }
+  .nav-pill-count {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 99px;
+  }
+
+  .tams-main {
+    padding: 22px 24px 90px;
+    min-width: 0;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--navy);
+  }
+  .kpi-card.sky { border-left-color: var(--sky); }
+  .kpi-card.orange { border-left-color: var(--orange); }
+  .kpi-card.green { border-left-color: var(--success); }
+  .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .kpi-val { font-size: 22px; font-weight: 800; margin: 4px 0 2px; }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .card-title { font-size: 16px; font-weight: 700; }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    background: var(--navy);
+    color: #FFFFFF;
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+  [data-theme="dark"] th {
+    background: #1B365D;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface-2); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Status Badges */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .st-paid, .st-approved, .st-confirmed, .st-issued {
+    background: rgba(15, 157, 88, 0.14);
+    color: var(--success);
+  }
+  .st-pending, .st-processing, .st-partial {
+    background: rgba(217, 119, 6, 0.15);
+    color: var(--warning);
+  }
+  .st-due, .st-cancelled, .st-rejected {
+    background: rgba(220, 38, 38, 0.14);
+    color: var(--danger);
+  }
+
+  /* Charts Grid */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  canvas.chart-canvas {
+    width: 100%;
+    height: 240px;
+    display: block;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 15, 29, 0.62);
+    backdrop-filter: blur(4px);
+    z-index: 120;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    width: 100%;
+    max-width: 780px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    animation: modalIn 0.18s ease-out;
+  }
+  .modal-box.lg { max-width: 960px; }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 5;
+  }
+  .modal-body { padding: 20px; }
+  .modal-foot {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--surface-2);
+  }
+
+  /* Toast */
+  .toast-wrap {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 360px;
+  }
+  .toast {
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 11px 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    border-left: 4px solid var(--orange);
+  }
+  .toast.success { border-left-color: #22C55E; }
+  .toast.error { border-left-color: #EF4444; }
+
+  /* Document / Invoice Sheet */
+  .doc-sheet {
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 26px;
+  }
+  .doc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #1B365D;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .doc-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 18px;
+    font-size: 13px;
+  }
+  .doc-total-box {
+    margin-top: 16px;
+    margin-left: auto;
+    max-width: 340px;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13.5px;
+  }
+  .doc-total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+  }
+  .doc-total-row.grand {
+    border-top: 2px solid #1B365D;
+    margin-top: 6px;
+    padding-top: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #1B365D;
+  }
+
+  /* Mobile Bottom Nav */
+  .mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    z-index: 80;
+    padding: 6px 8px;
+    justify-content: space-around;
+  }
+  .mobile-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .mobile-nav-btn.active { color: var(--sky); }
+
+  /* Print Styles */
+  @media print {
+    body {
+      background: #FFFFFF !important;
+      color: #0F172A !important;
+    }
+    .no-print, .top-header, .tams-sidebar, .mobile-bottom-nav, .toast-wrap, .modal-backdrop:not(.printing-modal) {
+      display: none !important;
+    }
+    .modal-backdrop.printing-modal {
+      position: static !important;
+      display: block !important;
+      background: #FFFFFF !important;
+      padding: 0 !important;
+    }
+    .modal-box {
+      max-width: 100% !important;
+      max-height: none !important;
+      box-shadow: none !important;
+      border: none !important;
+      overflow: visible !important;
+    }
+    .modal-head, .modal-foot { display: none !important; }
+    .modal-body { padding: 0 !important; }
+    .doc-sheet {
+      border: none !important;
+      padding: 10px !important;
+      box-shadow: none !important;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .tams-shell { grid-template-columns: 1fr; }
+    .tams-sidebar { display: none; }
+    .mobile-bottom-nav { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Mandatory ACS CONSULTANCY Brand Logo SVG Template (used dynamically via JS helper) -->
+<template id="acsLogoTemplate">
+  <span class="brand-logo-lockup">
+    <svg class="brand-logo-svg" viewBox="0 0 360 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ACS CONSULTANCY Travel Agency Logo">
+      <!-- Orange Wave -->
+      <path d="M8 54 C 46 24, 92 22, 146 42 C 110 38, 66 44, 16 70 C 11 72, 6 60, 8 54 Z" fill="#FF8C00"/>
+      <path d="M18 66 C 58 42, 102 38, 152 50 C 108 50, 64 58, 22 76 Z" fill="#FF8C00" opacity="0.72"/>
+      <!-- Sky Blue Wave -->
+      <path d="M14 40 C 56 12, 112 10, 174 28 C 122 24, 72 28, 20 52 Z" fill="#00AEEF"/>
+      <!-- Airplane Silhouette at Tip of Sky-Blue Wave -->
+      <g transform="translate(166, 17) rotate(-12)" fill="#00AEEF">
+        <path d="M2 7 L13 5 L20 0 L22 0 L19 5 L27 5 L30 2 L32 2 L30.5 6.5 L32 11 L30 11 L27 8 L19 8 L22 13 L20 13 L13 8.5 L2 8.5 Z"/>
+      </g>
+      <!-- Bold Orange "ACS" -->
+      <text x="12" y="40" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="800" font-size="25" fill="#FF8C00" letter-spacing="0.5">ACS</text>
+      <!-- Bold Sky-Blue "CONSULTANCY" -->
+      <text x="12" y="65" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="800" font-size="23" fill="#00AEEF" letter-spacing="0.4">CONSULTANCY</text>
+      <!-- Tracked Navy "TRAVEL AGENCY" -->
+      <text x="13" y="81" font-family="'Inter', Arial, sans-serif" font-weight="700" font-size="10.5" fill="#1B365D" letter-spacing="4.2">TRAVEL AGENCY</text>
+    </svg>
+  </span>
+</template>
+
+<!-- Top Header -->
+<header class="top-header no-print">
+  <div class="top-header-inner">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <a href="#top" onclick="setAppMode('public');return false;" data-brand-slot="header"></a>
+      <div class="mode-switch" role="tablist" aria-label="Workspace Switcher">
+        <button type="button" class="mode-btn active" id="modePublicBtn" onclick="setAppMode('public')">Public Portal</button>
+        <button type="button" class="mode-btn" id="modeAdminBtn" onclick="setAppMode('admin')">Admin TAMS</button>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <select id="currencySelect" class="icon-btn" title="Display Currency" onchange="changeCurrency(this.value)">
+        <option value="BDT">৳ BDT</option>
+        <option value="USD">$ USD</option>
+        <option value="EUR">€ EUR</option>
+        <option value="GBP">£ GBP</option>
+        <option value="SAR">﷼ SAR</option>
+        <option value="AED">د.إ AED</option>
+      </select>
+
+      <button type="button" class="icon-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+
+      <button type="button" class="icon-btn" onclick="openNotificationsModal()" title="Notifications">
+        <span>🔔</span>
+        <span>Alerts</span>
+        <span class="badge-dot" id="notifCountBadge">0</span>
+      </button>
+
+      <button type="button" class="icon-btn" id="installPwaBtn" onclick="installPWA()" style="display:none;">
+        <span>📲</span>
+        <span>Install App</span>
+      </button>
+
+      <button type="button" class="btn-orange" onclick="openInvoiceBuilderModal()">
+        <span>🧾</span>
+        <span>Create Invoice</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- PUBLIC TRAVEL AGENCY PORTAL -->
+<main id="publicPortalView" class="public-container">
+  <!-- Hero Section -->
+  <section class="hero-banner">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-pill">
+          <span>✈️</span>
+          <span>ACS CONSULTANCY • Trusted Domestic, International, Flight, Visa &amp; Umrah</span>
+        </div>
+        <h1 class="hero-title">Explore Bangladesh &amp; Beyond with <span>Transparent Per-Person</span> Pricing</h1>
+        <p class="hero-sub">
+          Every domestic tour package displays exact itemized cost sheets and true per-person rates—no hidden surprises. Book instant tour packages, flights, visas, hotels, or Umrah plans directly with ACS CONSULTANCY.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-orange" onclick="document.getElementById('domesticPackagesSection').scrollIntoView({behavior:'smooth'})">
+            <span>🗺️</span>
+            <span>Browse 8 Domestic Tours</span>
+          </button>
+          <button type="button" class="btn-outline" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="openQuickBookingModal()">
+            <span>📝</span>
+            <span>Instant Tour Booking</span>
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-box">
+            <div class="hero-stat-num">8</div>
+            <div class="hero-stat-lbl">Itemized BD Tours</div>
+          </div>
+          <div class="hero-stat-box">
+            <div class="hero-stat-num">৳8,500</div>
+            <div class="hero-stat-lbl">Starting Per Person</div>
+          </div>
+          <div class="hero-stat-box">
+            <div class="hero-stat-num">24/7</div>
+            <div class="hero-stat-lbl">Flight, Visa &amp; Support</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Package Search & Cost Calculator Card -->
+      <div class="quick-search-card">
+        <h3>Quick Tour Estimator &amp; Search</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Filter packages and estimate total cost by traveler count.</p>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="publicSearchInput">Search Destination or Feature</label>
+          <input id="publicSearchInput" type="text" class="input" placeholder="e.g. Tanguar Haor, Sajek, Cox's Bazar, Houseboat..." oninput="renderPublicPackages()" />
+        </div>
+        <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+          <div class="form-group">
+            <label for="quickPkgSelect">Select Package</label>
+            <select id="quickPkgSelect" class="select" onchange="updateQuickEstimator()"></select>
+          </div>
+          <div class="form-group">
+            <label for="quickPersonsInput">Persons</label>
+            <input id="quickPersonsInput" type="number" min="1" max="100" value="1" class="input" oninput="updateQuickEstimator()" />
+          </div>
+        </div>
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div>
+            <div style="font-size:11px;color:var(--muted);">Estimated Total</div>
+            <div id="quickEstTotal" style="font-size:18px;font-weight:800;color:var(--navy);">৳17,500</div>
+          </div>
+          <button type="button" class="btn-sky" onclick="bookSelectedQuickPackage()">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 Domestic Tour Packages Section -->
+  <section id="domesticPackagesSection">
+    <div class="section-head">
+      <div>
+        <h2>Domestic Tour Packages — Exact 1-Person Cost Sheets</h2>
+        <p>Click <strong>1-Person Breakdown</strong> to inspect every expense line item, or <strong>Book Package</strong> to reserve with instant total calculation.</p>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="pkgCategoryFilters">
+      <button type="button" class="chip-btn active" data-cat="ALL" onclick="filterPackages('ALL', this)">All Packages (8)</button>
+      <button type="button" class="chip-btn" data-cat="Haor & River" onclick="filterPackages('Haor & River', this)">Haor &amp; River</button>
+      <button type="button" class="chip-btn" data-cat="Sea Beach & Island" onclick="filterPackages('Sea Beach & Island', this)">Sea Beach &amp; Island</button>
+      <button type="button" class="chip-btn" data-cat="Hill Tracts & Forest" onclick="filterPackages('Hill Tracts & Forest', this)">Hill Tracts &amp; Forest</button>
+    </div>
+
+    <div class="packages-grid" id="publicPackagesGrid"></div>
+  </section>
+
+  <!-- International & Umrah Packages Section -->
+  <section style="margin-top:34px;">
+    <div class="section-head">
+      <div>
+        <h2>International &amp; Umrah Featured Packages</h2>
+        <p>Curated outbound holidays and spiritual Umrah journeys managed by ACS CONSULTANCY.</p>
+      </div>
+    </div>
+    <div class="packages-grid" id="intlPackagesGrid"></div>
+  </section>
+
+  <!-- Flight, Visa, Hotel & Umrah Inquiry Hub -->
+  <section style="margin-top:36px;">
+    <div class="section-head">
+      <div>
+        <h2>Flight, Visa, Hotel &amp; Umrah Service Desk</h2>
+        <p>Submit an inquiry directly—every submission syncs live to the ACS CONSULTANCY Admin TAMS workspace.</p>
+      </div>
+    </div>
+
+    <div class="service-tabs">
+      <button type="button" class="chip-btn active" id="tabFlight" onclick="switchServiceTab('flight', this)">✈️ Flight Booking</button>
+      <button type="button" class="chip-btn" id="tabVisa" onclick="switchServiceTab('visa', this)">🛂 Visa Processing</button>
+      <button type="button" class="chip-btn" id="tabHotel" onclick="switchServiceTab('hotel', this)">🏨 Hotel Reservation</button>
+      <button type="button" class="chip-btn" id="tabUmrah" onclick="switchServiceTab('umrah', this)">🕋 Umrah Inquiry</button>
+    </div>
+
+    <div class="service-panel" id="serviceDeskContainer"></div>
+  </section>
+</main>
+
+<!-- ADMIN TAMS WORKSPACE -->
+<div id="adminTamsView" class="tams-shell" style="display:none;">
+  <aside class="tams-sidebar no-print">
+    <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;">
+      <div style="font-size:10.5px;color:var(--muted);text-transform:uppercase;font-weight:700;">Active Role</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;">
+        <strong id="activeRoleName" style="font-size:13.5px;color:var(--navy);">Super Admin</strong>
+        <button type="button" class="btn-outline" style="padding:3px 8px;font-size:11px;" onclick="openRoleModal()">Switch</button>
+      </div>
+    </div>
+
+    <div class="nav-group-label">Core Operations</div>
+    <button type="button" class="tams-nav-btn active" data-nav="dashboard" onclick="switchTamsSection('dashboard', this)">📊 Dashboard</button>
+    <button type="button" class="tams-nav-btn" data-nav="bookings" onclick="switchTamsSection('bookings', this)">
+      <span>🧳 Bookings &amp; Inquiries</span>
+      <span class="nav-pill-count" id="navBookingCount">0</span>
+    </button>
+    <button type="button" class="tams-nav-btn" data-nav="customers" onclick="switchTamsSection('customers', this)">
+      <span>👥 Customer CRM</span>
+      <span class="nav-pill-count" id="navCustomerCount">0</span>
+    </button>
+    <button type="button" class="tams-nav-btn" data-nav="packages" onclick="switchTamsSection('packages', this)">🗺️ Tour Packages</button>
+
+    <div class="nav-group-label">Travel Services</div>
+    <button type="button" class="tams-nav-btn" data-nav="flights" onclick="switchTamsSection('flights', this)">✈️ Flight Tickets</button>
+    <button type="button" class="tams-nav-btn" data-nav="visas" onclick="switchTamsSection('visas', this)">🛂 Visa Processing</button>
+    <button type="button" class="tams-nav-btn" data-nav="hotels" onclick="switchTamsSection('hotels', this)">🏨 Hotels &amp; Transport</button>
+
+    <div class="nav-group-label">Finance &amp; Billing</div>
+    <button type="button" class="tams-nav-btn" data-nav="invoices" onclick="switchTamsSection('invoices', this)">🧾 Invoices &amp; Receipts</button>
+    <button type="button" class="tams-nav-btn" data-nav="accounts" onclick="switchTamsSection('accounts', this)">💰 Accounts &amp; Ledger</button>
+    <button type="button" class="tams-nav-btn" data-nav="suppliers" onclick="switchTamsSection('suppliers', this)">🏢 Suppliers &amp; Agents</button>
+
+    <div class="nav-group-label">Admin &amp; System</div>
+    <button type="button" class="tams-nav-btn" data-nav="staff" onclick="switchTamsSection('staff', this)">🧑‍💼 Staff &amp; HR</button>
+    <button type="button" class="tams-nav-btn" data-nav="reports" onclick="switchTamsSection('reports', this)">📈 Reports &amp; Export</button>
+    <button type="button" class="tams-nav-btn" data-nav="audit" onclick="switchTamsSection('audit', this)">🛡️ Audit Logs</button>
+    <button type="button" class="tams-nav-btn" data-nav="settings" onclick="switchTamsSection('settings', this)">⚙️ Settings &amp; Backup</button>
+  </aside>
+
+  <main class="tams-main" id="tamsMainContent"></main>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-bottom-nav no-print" aria-label="Mobile Navigation">
+  <button type="button" class="mobile-nav-btn active" id="mNavHome" onclick="setAppMode('public')">
+    <span>🏠</span><span>Portal</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" id="mNavTours" onclick="setAppMode('public');document.getElementById('domesticPackagesSection').scrollIntoView({behavior:'smooth'})">
+    <span>🗺️</span><span>Tours</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" id="mNavAdmin" onclick="setAppMode('admin')">
+    <span>📊</span><span>TAMS</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" id="mNavInvoice" onclick="openInvoiceBuilderModal()">
+    <span>🧾</span><span>Invoice</span>
+  </button>
+</nav>
+
+<!-- MODAL: 1-Person Cost Breakdown -->
+<div class="modal-backdrop" id="breakdownModal">
+  <div class="modal-box lg">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span data-brand-slot="modal-small"></span>
+        <strong id="breakdownModalTitle" style="font-size:16px;">1-Person Cost Breakdown</strong>
+      </div>
+      <button type="button" class="btn-outline" onclick="closeModal('breakdownModal')">✕ Close</button>
+    </div>
+    <div class="modal-body" id="breakdownModalBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn-outline" onclick="printBreakdownSheet()">🖨️ Print Cost Sheet</button>
+      <button type="button" class="btn-orange" id="breakdownBookBtn">Book This Tour</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Tour Package Booking -->
+<div class="modal-backdrop" id="bookingModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span data-brand-slot="modal-small"></span>
+        <strong style="font-size:16px;">Tour Package Booking</strong>
+      </div>
+      <button type="button" class="btn-outline" onclick="closeModal('bookingModal')">✕</button>
+    </div>
+    <form id="tourBookingForm" onsubmit="submitTourBooking(event)">
+      <div class="modal-body">
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="form-group">
+            <label>Select Tour Package *</label>
+            <select id="bkPackageId" class="select" required onchange="recalcBookingModal()"></select>
+          </div>
+          <div class="form-group">
+            <label>Travel Date *</label>
+            <input id="bkTravelDate" type="date" class="input" required />
+          </div>
+          <div class="form-group">
+            <label>Number of Persons *</label>
+            <input id="bkPersons" type="number" min="1" max="100" value="1" class="input" required oninput="recalcBookingModal()" />
+          </div>
+          <div class="form-group">
+            <label>Advance Payment (BDT)</label>
+            <input id="bkAdvance" type="number" min="0" step="1" value="0" class="input" oninput="recalcBookingModal()" />
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="form-group">
+            <label>Customer Full Name *</label>
+            <input id="bkCustName" type="text" class="input" placeholder="e.g. Tariq Mahmud" required />
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp *</label>
+            <input id="bkCustPhone" type="tel" class="input" placeholder="017XXXXXXXX" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input id="bkCustEmail" type="email" class="input" placeholder="name@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select id="bkPayMethod" class="select">
+              <option value="bKash">bKash</option>
+              <option value="Nagad">Nagad</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Cash">Cash</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Special Requests / Pickup Note</label>
+          <textarea id="bkNotes" class="textarea" placeholder="Pickup point, room preference, dietary notes..."></textarea>
+        </div>
+
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+          <div>
+            <div style="font-size:11.5px;color:var(--muted);">Rate / Person</div>
+            <div id="bkRatePerPerson" style="font-size:16px;font-weight:700;color:var(--orange);">৳0</div>
+          </div>
+          <div>
+            <div style="font-size:11.5px;color:var(--muted);">Total Package Cost</div>
+            <div id="bkTotalCost" style="font-size:16px;font-weight:800;color:var(--navy);">৳0</div>
+          </div>
+          <div>
+            <div style="font-size:11.5px;color:var(--muted);">Due Balance</div>
+            <div id="bkDueBalance" style="font-size:16px;font-weight:700;color:var(--danger);">৳0</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-outline" onclick="closeModal('bookingModal')">Cancel</button>
+        <button type="submit" class="btn-orange">Confirm Booking</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: Invoice & Receipt Builder / Print View -->
+<div class="modal-backdrop" id="invoiceModal">
+  <div class="modal-box lg">
+    <div class="modal-head no-print">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span data-brand-slot="modal-small"></span>
+        <strong id="invoiceModalTitle" style="font-size:16px;">Invoice &amp; Receipt Generator</strong>
+      </div>
+      <button type="button" class="btn-outline" onclick="closeModal('invoiceModal')">✕</button>
+    </div>
+    <div class="modal-body" id="invoiceModalBody"></div>
+    <div class="modal-foot no-print" id="invoiceModalFoot"></div>
+  </div>
+</div>
+
+<!-- MODAL: Role Switcher -->
+<div class="modal-backdrop" id="roleModal">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-head">
+      <strong style="font-size:15px;">Switch TAMS Role</strong>
+      <button type="button" class="btn-outline" onclick="closeModal('roleModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Select Role</label>
+        <select id="roleSelectInput" class="select">
+          <option value="Super Admin">Super Admin (Full Access)</option>
+          <option value="Admin">Admin</option>
+          <option value="Manager">Manager</option>
+          <option value="Accountant">Accountant</option>
+          <option value="Booking Officer">Booking Officer</option>
+          <option value="Staff">Staff</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Access PIN (Default: 1234)</label>
+        <input id="rolePinInput" type="password" class="input" value="1234" />
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-outline" onclick="closeModal('roleModal')">Cancel</button>
+      <button type="button" class="btn-primary" onclick="applyRoleSwitch()">Activate Role</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Notifications -->
+<div class="modal-backdrop" id="notificationsModal">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-head">
+      <strong style="font-size:15px;">Notifications &amp; System Alerts</strong>
+      <button type="button" class="btn-outline" onclick="closeModal('notificationsModal')">✕</button>
+    </div>
+    <div class="modal-body" id="notificationsListBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn-outline" onclick="markAllNotificationsRead()">Mark All Read</button>
+      <button type="button" class="btn-primary" onclick="closeModal('notificationsModal')">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Generic CRUD Editor -->
+<div class="modal-backdrop" id="crudModal">
+  <div class="modal-box" style="max-width:660px;">
+    <div class="modal-head">
+      <strong id="crudModalTitle" style="font-size:15px;">Record Editor</strong>
+      <button type="button" class="btn-outline" onclick="closeModal('crudModal')">✕</button>
+    </div>
+    <form id="crudModalForm" onsubmit="handleCrudSubmit(event)">
+      <div class="modal-body" id="crudModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn-outline" onclick="closeModal('crudModal')">Cancel</button>
+        <button type="submit" class="btn-primary">Save Record</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "ACS_CONSULTANCY_TAMS_FINAL_V1";
+
+  const CURRENCY_RATES = {
+    BDT: { symbol: "৳", rate: 1, code: "BDT" },
+    USD: { symbol: "$", rate: 0.0083, code: "USD" },
+    EUR: { symbol: "€", rate: 0.0077, code: "EUR" },
+    GBP: { symbol: "£", rate: 0.0066, code: "GBP" },
+    SAR: { symbol: "﷼", rate: 0.031, code: "SAR" },
+    AED: { symbol: "د.إ", rate: 0.0305, code: "AED" }
+  };
+
+  /* All 8 Domestic Tour Packages with Exact 1-Person Cost Breakdowns */
+  const INITIAL_DOMESTIC_PACKAGES = [
+    {
+      id: "pkg-tanguar-haor",
+      name: "Tanguar Haor",
+      subtitle: "AC Bus & Traditional Houseboat",
+      category: "Haor & River",
+      duration: "2 Days / 1 Night",
+      groupSize: 6,
+      perPersonCost: 17500,
+      sheetGrandTotal: 105000,
+      sheetNote: "Grand Total ৳105,000 for 6 persons → ৳17,500 / person",
+      gradient: "linear-gradient(135deg, #0077A8 0%, #00AEEF 100%)",
+      highlights: ["Traditional Houseboat Overnight", "Niladri Lake & Watchtower", "Haor Meals & Sunset Cruise"],
+      items: [
+        { category: "Transport", desc: "Dhaka to Sunamganj AC Bus Ticket", unitCost: 2600, qty: 6, totalCost: 15600, remarks: "Up Ticket" },
+        { category: "Transport", desc: "Sunamganj to Dhaka Return AC Bus Ticket", unitCost: 2600, qty: 6, totalCost: 15600, remarks: "Down Ticket" },
+        { category: "Hotel / Stay", desc: "Traditional Houseboat Rent (1 Night)", unitCost: 12000, qty: 6, totalCost: 72000, remarks: "Haor Overnight Stay" },
+        { category: "Food & Dining", desc: "Haor Duck Meat, Local Fish & Fresh Meals", unitCost: 0, qty: 6, totalCost: 0, remarks: "All Meals Included" },
+        { category: "Local Transport", desc: "Reserved Haor Engine Boat / Trawler", unitCost: 0, qty: 1, totalCost: 0, remarks: "Haor Cruise" },
+        { category: "Sightseeing", desc: "Niladri Lake & Watchtower Entry", unitCost: 0, qty: 6, totalCost: 0, remarks: "Per Person" },
+        { category: "Activities", desc: "Swimming & Sunset Photography", unitCost: 0, qty: 6, totalCost: 0, remarks: "Group" },
+        { category: "Snacks & Water", desc: "Tea, Water & Evening Snacks", unitCost: 200, qty: 6, totalCost: 1200, remarks: "2 Days Total" },
+        { category: "Medical & Misc", desc: "First Aid & Emergency Fund", unitCost: 100, qty: 6, totalCost: 600, remarks: "Common Fund" }
+      ]
+    },
+    {
+      id: "pkg-saint-martin",
+      name: "Saint Martin's Island",
+      subtitle: "AC Bus & 5-Star Beachfront Resort",
+      category: "Sea Beach & Island",
+      duration: "3 Days / 2 Nights",
+      groupSize: 6,
+      perPersonCost: 18200,
+      sheetGrandTotal: 109200,
+      sheetNote: "Grand Total ৳109,200 for 6 persons → ৳18,200 / person",
+      gradient: "linear-gradient(135deg, #1B365D 0%, #00AEEF 100%)",
+      highlights: ["Teknaf ⇄ Saint Martin Ship", "Coral Fish & BBQ Seafood", "Chera Dwip Excursion"],
+      items: [
+        { category: "Transport", desc: "Dhaka to Teknaf AC Bus Ticket (Round Trip)", unitCost: 2800, qty: 6, totalCost: 16800, remarks: "Bus Fare" },
+        { category: "Transport", desc: "Teknaf ⇄ Saint Martin's Ship Ticket", unitCost: 2800, qty: 6, totalCost: 16800, remarks: "Sea Cruise" },
+        { category: "Hotel / Stay", desc: "Island Resort / Hotel Room (2 Nights)", unitCost: 4000, qty: 6, totalCost: 24000, remarks: "Beachfront Stay" },
+        { category: "Food & Dining", desc: "Day 1: Coral Fish Lunch & Dinner", unitCost: 2500, qty: 6, totalCost: 15000, remarks: "Fresh Sea Fish" },
+        { category: "Food & Dining", desc: "Day 2: Coconut, BBQ & Seafood", unitCost: 2500, qty: 6, totalCost: 15000, remarks: "Island Special" },
+        { category: "Food & Dining", desc: "Day 3: Breakfast & Return Meal", unitCost: 2000, qty: 6, totalCost: 12000, remarks: "Return Day" },
+        { category: "Local Transport", desc: "Van / Bicycle Rental on Island", unitCost: 500, qty: 6, totalCost: 3000, remarks: "Island Tour" },
+        { category: "Activities", desc: "Chera Dwip Trawler / Speedboat", unitCost: 500, qty: 6, totalCost: 3000, remarks: "Trip to Chera Dwip" },
+        { category: "Snacks & Water", desc: "Green Coconut & Drinking Water", unitCost: 400, qty: 6, totalCost: 2400, remarks: "3 Days Total" },
+        { category: "Medical & Misc", desc: "Sunscreen, First Aid & Emergency", unitCost: 200, qty: 6, totalCost: 1200, remarks: "Common Fund" }
+      ]
+    },
+    {
+      id: "pkg-kuakata",
+      name: "Kuakata Sea Beach",
+      subtitle: "AC Bus & 5-Star Hotel",
+      category: "Sea Beach & Island",
+      duration: "3 Days / 2 Nights",
+      groupSize: 6,
+      perPersonCost: 9134,
+      sheetGrandTotal: 54800,
+      sheetNote: "Grand Total ৳54,800 for 6 persons → ৳9,134 / person (rounded from ৳9,133.33)",
+      gradient: "linear-gradient(135deg, #D97706 0%, #FF8C00 100%)",
+      highlights: ["Sunrise & Sunset Sea View", "Fatrar Char & Gangamati", "Beach Cycling & BBQ"],
+      items: [
+        { category: "Transport", desc: "Dhaka to Kuakata Direct AC Bus Ticket", unitCost: 1400, qty: 6, totalCost: 8400, remarks: "Up Ticket" },
+        { category: "Transport", desc: "Kuakata to Dhaka Return AC Bus Ticket", unitCost: 1400, qty: 6, totalCost: 8400, remarks: "Down Ticket" },
+        { category: "Hotel / Stay", desc: "Hotel Room Rent near Beach", unitCost: 3000, qty: 4, totalCost: 12000, remarks: "2 Nights Stay" },
+        { category: "Food & Dining", desc: "Day 1: Sea Fish Fry, Lunch & Dinner", unitCost: 1200, qty: 6, totalCost: 7200, remarks: "Local Seafood" },
+        { category: "Food & Dining", desc: "Day 2: Breakfast, Lunch & BBQ Dinner", unitCost: 1200, qty: 6, totalCost: 7200, remarks: "Group Meal" },
+        { category: "Food & Dining", desc: "Day 3: Breakfast & Return Dinner", unitCost: 1000, qty: 6, totalCost: 6000, remarks: "Return Day" },
+        { category: "Local Transport", desc: "Motorbike / CNG Reserve (Fatrar Char)", unitCost: 2000, qty: 1, totalCost: 2000, remarks: "Sightseeing" },
+        { category: "Sightseeing", desc: "Buddhist Temple & Gangamati Entry", unitCost: 100, qty: 6, totalCost: 600, remarks: "Per Person" },
+        { category: "Activities", desc: "Beach Cycling & Watch Tower", unitCost: 200, qty: 6, totalCost: 1200, remarks: "Group" },
+        { category: "Snacks & Water", desc: "Water, Tea & Coconut Water", unitCost: 200, qty: 6, totalCost: 1200, remarks: "3 Days Total" },
+        { category: "Medical & Misc", desc: "First Aid & Emergency", unitCost: 100, qty: 6, totalCost: 600, remarks: "Common Fund" }
+      ]
+    },
+    {
+      id: "pkg-sundarbans",
+      name: "Sundarbans Mangrove Forest",
+      subtitle: "AC Bus & Houseboat",
+      category: "Hill Tracts & Forest",
+      duration: "3 Days / 2 Nights",
+      groupSize: 6,
+      perPersonCost: 8500,
+      sheetGrandTotal: 51000,
+      sheetNote: "Grand Total ৳51,000 for 6 persons → ৳8,500 / person",
+      gradient: "linear-gradient(135deg, #166534 0%, #0D9488 100%)",
+      highlights: ["Launch / Houseboat Stay", "Narrow Creek Boat Safari", "Forest Entry & Armed Guard"],
+      items: [
+        { category: "Transport", desc: "Dhaka to Khulna / Mongla AC Bus Ticket", unitCost: 1200, qty: 6, totalCost: 7200, remarks: "Up Ticket" },
+        { category: "Transport", desc: "Khulna to Dhaka Return AC Bus Ticket", unitCost: 1200, qty: 6, totalCost: 7200, remarks: "Down Ticket" },
+        { category: "Hotel / Stay", desc: "Launch / Houseboat Stay (2 Nights)", unitCost: 4500, qty: 4, totalCost: 18000, remarks: "River Cruise" },
+        { category: "Food & Dining", desc: "All Meals on Houseboat (3 Days)", unitCost: 1200, qty: 6, totalCost: 7200, remarks: "Local Fish / River Delicacies" },
+        { category: "Local Transport", desc: "Engine Boat for Narrow Creeks", unitCost: 3000, qty: 1, totalCost: 3000, remarks: "Forest Exploration" },
+        { category: "Sightseeing", desc: "Sundarbans Forest Entry & Permission Fee", unitCost: 800, qty: 6, totalCost: 4800, remarks: "Bagerhat / Karamjal" },
+        { category: "Activities", desc: "Armed Guard & Local Forest Guide", unitCost: 600, qty: 1, totalCost: 600, remarks: "Mandatory Security" },
+        { category: "Snacks & Water", desc: "Drinking Water & Tea on Boat", unitCost: 300, qty: 6, totalCost: 1800, remarks: "3 Days Total" },
+        { category: "Medical & Misc", desc: "Insect Repellent & First Aid", unitCost: 200, qty: 6, totalCost: 1200, remarks: "Safety" }
+      ]
+    },
+    {
+      id: "pkg-bandarban",
+      name: "Bandarban Hill Tracts",
+      subtitle: "AC Bus & 5-Star Resort",
+      category: "Hill Tracts & Forest",
+      duration: "3 Days / 2 Nights",
+      groupSize: 6,
+      perPersonCost: 17750,
+      sheetGrandTotal: 106500,
+      sheetNote: "Grand Total ৳106,500 for 6 persons → ৳17,750 / person",
+      gradient: "linear-gradient(135deg, #1B365D 0%, #3B5998 100%)",
+      highlights: ["Nilgiri, Chimbuk & Boga Chander Gari", "Nilachal & Golden Temple", "Tribal & BBQ Dining"],
+      items: [
+        { category: "Transport", desc: "Dhaka to Bandarban AC Bus Ticket", unitCost: 2200, qty: 6, totalCost: 13200, remarks: "Up Ticket" },
+        { category: "Transport", desc: "Bandarban to Dhaka Return AC Bus Ticket", unitCost: 2200, qty: 6, totalCost: 13200, remarks: "Down Ticket" },
+        { category: "Hotel / Stay", desc: "Hotel / Resort in Bandarban Town", unitCost: 5000, qty: 6, totalCost: 30000, remarks: "2 Nights Stay" },
+        { category: "Food & Dining", desc: "Day 1: Breakfast, Bamboo Rice Lunch & Dinner", unitCost: 2000, qty: 6, totalCost: 12000, remarks: "Tribal Food" },
+        { category: "Food & Dining", desc: "Day 2: Nilgiri Hill Lunch & BBQ Dinner", unitCost: 2000, qty: 6, totalCost: 12000, remarks: "Special Meal" },
+        { category: "Food & Dining", desc: "Day 3: Breakfast & Return Dinner", unitCost: 2000, qty: 6, totalCost: 12000, remarks: "Return Day" },
+        { category: "Local Transport", desc: "Chander Gari Reserve (Nilgiri, Chimbuk, Boga)", unitCost: 15000, qty: 1, totalCost: 15000, remarks: "Hilly Roads" },
+        { category: "Sightseeing", desc: "Nilachal & Golden Temple Entry Tickets", unitCost: 600, qty: 1, totalCost: 600, remarks: "Per Person" },
+        { category: "Activities", desc: "Guide Fee & Trekking Gear", unitCost: 1200, qty: 6, totalCost: 7200, remarks: "Local Guide" },
+        { category: "Snacks & Water", desc: "Water, Energy Drinks & Snacks", unitCost: 300, qty: 6, totalCost: 1800, remarks: "3 Days Total" },
+        { category: "Medical & Misc", desc: "First Aid & Emergency", unitCost: 250, qty: 6, totalCost: 1500, remarks: "Common Fund" }
+      ]
+    },
+    {
+      id: "pkg-sylhet-jaflong",
+      name: "Sylhet & Jaflong",
+      subtitle: "AC Bus/Train & 5-Star Hotel",
+      category: "Haor & River",
+      duration: "2 Days / 1 Night",
+      groupSize: 6,
+      perPersonCost: 10067,
+      sheetGrandTotal: 60400,
+      sheetNote: "Grand Total ৳60,400 for 6 persons → ৳10,067 / person (rounded from ৳10,066.67)",
+      gradient: "linear-gradient(135deg, #0284C7 0%, #00AEEF 100%)",
+      highlights: ["Jaflong, Lalakhal & Tea Gardens", "Reserved Microbus & Boat Ride", "Sylhet City Premium Stay"],
+      items: [
+        { category: "Transport", desc: "Dhaka to Sylhet AC Bus / Train Ticket", unitCost: 1600, qty: 6, totalCost: 9600, remarks: "Up Ticket" },
+        { category: "Transport", desc: "Sylhet to Dhaka Return AC Bus / Train", unitCost: 1600, qty: 6, totalCost: 9600, remarks: "Down Ticket" },
+        { category: "Hotel / Stay", desc: "Premium Hotel Room Rent in Sylhet City", unitCost: 4000, qty: 2, totalCost: 8000, remarks: "1 Night Stay" },
+        { category: "Food & Dining", desc: "Day 1: Puran Dhaka / Pach Bhai Lunch & Dinner", unitCost: 1600, qty: 6, totalCost: 9600, remarks: "Local Cuisine" },
+        { category: "Food & Dining", desc: "Day 2: Breakfast & Return Dinner", unitCost: 1600, qty: 6, totalCost: 9600, remarks: "Return Day" },
+        { category: "Local Transport", desc: "Reserve Noah / Microbus (Jaflong & Lalakhal)", unitCost: 6000, qty: 1, totalCost: 6000, remarks: "Full Day Tour" },
+        { category: "Local Transport", desc: "Boat Ride at Jaflong / Tamabil", unitCost: 2000, qty: 1, totalCost: 2000, remarks: "River Cruise" },
+        { category: "Sightseeing", desc: "Zero Point & Tea Garden Entry", unitCost: 200, qty: 6, totalCost: 1200, remarks: "Per Person" },
+        { category: "Activities", desc: "Water Stream Bath & Photography", unitCost: 500, qty: 6, totalCost: 3000, remarks: "Group" },
+        { category: "Snacks & Water", desc: "Tea, Water & Local Snacks", unitCost: 200, qty: 6, totalCost: 1200, remarks: "2 Days Total" },
+        { category: "Medical & Misc", desc: "First Aid & Emergency Reserve", unitCost: 100, qty: 6, totalCost: 600, remarks: "Common Fund" }
+      ]
+    },
+    {
+      id: "pkg-sajek-valley",
+      name: "Sajek Valley",
+      subtitle: "AC Bus & Premium Resort",
+      category: "Hill Tracts & Forest",
+      duration: "3 Days / 2 Nights",
+      groupSize: 6,
+      perPersonCost: 16117,
+      sheetGrandTotal: 96700,
+      sheetNote: "Total ৳96,700 for 6 persons → ৳16,117 / person (rounded from ৳16,116.67)",
+      gradient: "linear-gradient(135deg, #312E81 0%, #00AEEF 100%)",
+      highlights: ["Cloud Valley Resort in Sajek", "Konglak Para & Helipad", "Bamboo Chicken & BBQ Night"],
+      items: [
+        { category: "Transport", desc: "Dhaka to Khagrachari AC Bus Ticket", unitCost: 2200, qty: 6, totalCost: 13200, remarks: "Up Ticket" },
+        { category: "Transport", desc: "Khagrachari to Dhaka Return AC Bus", unitCost: 2200, qty: 6, totalCost: 13200, remarks: "Down Ticket" },
+        { category: "Hotel / Stay", desc: "Premium Resort Room Rent in Sajek", unitCost: 5000, qty: 4, totalCost: 20000, remarks: "2 Nights Stay" },
+        { category: "Food & Dining", desc: "Day 1: Bamboo Chicken Lunch & Dinner", unitCost: 1700, qty: 6, totalCost: 10200, remarks: "Hill Special" },
+        { category: "Food & Dining", desc: "Day 2: Breakfast, Lunch & BBQ Dinner", unitCost: 1900, qty: 6, totalCost: 11400, remarks: "Group Meal" },
+        { category: "Food & Dining", desc: "Day 3: Breakfast & Highway Dinner", unitCost: 1500, qty: 6, totalCost: 9000, remarks: "Return Day" },
+        { category: "Local Transport", desc: "Khagrachari ⇄ Sajek Chander Gari Reserve", unitCost: 12500, qty: 1, totalCost: 12500, remarks: "Reserve Jeep" },
+        { category: "Local Transport", desc: "Local Bike Rent / Jeep Fare (Konglak)", unitCost: 300, qty: 6, totalCost: 1800, remarks: "Sightseeing" },
+        { category: "Sightseeing", desc: "Helipad & Konglak Para Entry Fee", unitCost: 100, qty: 6, totalCost: 600, remarks: "Per Person" },
+        { category: "Activities", desc: "Cultural Night & Bamboo Tea", unitCost: 200, qty: 6, totalCost: 1200, remarks: "Evening" },
+        { category: "Snacks & Water", desc: "Mineral Water, Tea & Coffee", unitCost: 350, qty: 6, totalCost: 2100, remarks: "3 Days Total" },
+        { category: "Medical & Misc", desc: "Saline, First Aid & Emergency Fund", unitCost: 250, qty: 6, totalCost: 1500, remarks: "Common Fund" }
+      ]
+    },
+    {
+      id: "pkg-coxs-bazar",
+      name: "Cox's Bazar Sea Beach",
+      subtitle: "Business AC Bus & 5-Star Hotel",
+      category: "Sea Beach & Island",
+      duration: "3 Days / 2 Nights",
+      groupSize: 1,
+      perPersonCost: 18350,
+      sheetGrandTotal: 18350,
+      sheetNote: "Per-Person Total ৳18,350 (sum of per-person cost items on sheet)",
+      gradient: "linear-gradient(135deg, #1B365D 0%, #FF8C00 100%)",
+      highlights: ["Business Class AC Bus", "5-Star Hotel Room Stay", "Inani & Himchari Excursion"],
+      items: [
+        { category: "Transport", desc: "Dhaka -> Cox's Bazar AC Bus Ticket (Business Class)", unitCost: 2200, qty: 1, totalCost: 2200, remarks: "Per Person" },
+        { category: "Transport", desc: "Cox's Bazar -> Dhaka AC Bus Ticket (Business Class)", unitCost: 2200, qty: 1, totalCost: 2200, remarks: "Per Person" },
+        { category: "Hotel / Stay", desc: "5-Star Hotel Room Rent (2 Rooms x 2 Nights)", unitCost: 8000, qty: 1, totalCost: 8000, remarks: "Sheet Allocation" },
+        { category: "Food & Dining", desc: "Day 1 Food (Breakfast, Lunch, Dinner)", unitCost: 1000, qty: 1, totalCost: 1000, remarks: "Per Person" },
+        { category: "Food & Dining", desc: "Day 2 Food (Breakfast, Lunch, BBQ Dinner)", unitCost: 1000, qty: 1, totalCost: 1000, remarks: "Per Person" },
+        { category: "Food & Dining", desc: "Day 3 Food (Breakfast & Return Dinner)", unitCost: 1000, qty: 1, totalCost: 1000, remarks: "Per Person" },
+        { category: "Local Transport", desc: "Chander Gari / CNG Reserve (Inani & Himchari)", unitCost: 5000, qty: 1, totalCost: 5000, remarks: "Sightseeing" },
+        { category: "Local Transport", desc: "Local Auto / Rickshaw Fare", unitCost: 100, qty: 1, totalCost: 100, remarks: "Local" },
+        { category: "Sightseeing", desc: "Sightseeing Entry Tickets", unitCost: 250, qty: 1, totalCost: 250, remarks: "Entry Fee" },
+        { category: "Activities / Snacks", desc: "Water, Tea, Coffee & Beach Snacks", unitCost: 300, qty: 1, totalCost: 300, remarks: "3 Days" },
+        { category: "Miscellaneous", desc: "Extra / Emergency Cost", unitCost: 200, qty: 1, totalCost: 200, remarks: "Buffer" },
+        { category: "Miscellaneous", desc: "Other Cost 1 (Add if needed)", unitCost: 0, qty: 1, totalCost: 0, remarks: "Optional" },
+        { category: "Miscellaneous", desc: "Other Cost 2 (Add if needed)", unitCost: 0, qty: 1, totalCost: 0, remarks: "Optional" }
+      ]
+    }
+  ];
+
+  const INTL_UMRAH_PACKAGES = [
+    {
+      id: "intl-bkk-pty",
+      name: "Bangkok & Pattaya Escape",
+      subtitle: "International Holiday • 5 Days / 4 Nights",
+      category: "International",
+      duration: "5 Days / 4 Nights",
+      perPersonCost: 54500,
+      gradient: "linear-gradient(135deg, #1B365D 0%, #0284C7 100%)",
+      highlights: ["4-Star Hotel & Daily Breakfast", "Coral Island & City Tour", "Airport Transfers & Visa Guidance"]
+    },
+    {
+      id: "intl-dubai",
+      name: "Dubai Desert & Marina",
+      subtitle: "International Holiday • 5 Days / 4 Nights",
+      category: "International",
+      duration: "5 Days / 4 Nights",
+      perPersonCost: 78000,
+      gradient: "linear-gradient(135deg, #0F294A 0%, #FF8C00 100%)",
+      highlights: ["Desert Safari with BBQ Dinner", "Dhow Cruise Marina", "UAE Visa Assistance"]
+    },
+    {
+      id: "umrah-classic",
+      name: "Makkah & Madinah Umrah Package",
+      subtitle: "Spiritual Journey • 10 Days / 9 Nights",
+      category: "Umrah",
+      duration: "10 Days / 9 Nights",
+      perPersonCost: 138000,
+      gradient: "linear-gradient(135deg, #065F46 0%, #1B365D 100%)",
+      highlights: ["Haram Proximity Hotel Stay", "Umrah Visa & Ziyarah Tour", "Guided Group & Ground Support"]
+    }
+  ];
+
+  function createInitialState() {
+    return {
+      theme: "light",
+      currency: "BDT",
+      appMode: "public",
+      tamsSection: "dashboard",
+      activeRole: "Super Admin",
+      rolePin: "1234",
+      publicPkgFilter: "ALL",
+      activeServiceTab: "flight",
+      agency: {
+        name: "ACS CONSULTANCY",
+        tagline: "TRAVEL AGENCY",
+        phone: "+880 1700-000000",
+        email: "info@acsconsultancy.travel",
+        address: "Banani / Motijheel, Dhaka, Bangladesh",
+        license: "TA-ACS-2026-BD",
+        customLogoDataUrl: ""
+      },
+      packages: INITIAL_DOMESTIC_PACKAGES,
+      intlPackages: INTL_UMRAH_PACKAGES,
+      customers: [
+        { id: "CUST-101", name: "Tariq Mahmud", phone: "01711223344", email: "tariq@example.com", city: "Dhaka", passport: "A12345678", totalSpent: 35000, due: 10000 },
+        { id: "CUST-102", name: "Nusrat Jahan", phone: "01819887766", email: "nusrat@example.com", city: "Chattogram", passport: "B98765432", totalSpent: 18200, due: 0 },
+        { id: "CUST-103", name: "Rafiqul Islam", phone: "01911556677", email: "rafiq@example.com", city: "Sylhet", passport: "C45678912", totalSpent: 27400, due: 5400 }
+      ],
+      bookings: [
+        {
+          id: "BK-2026-01",
+          type: "Tour Package",
+          packageId: "pkg-tanguar-haor",
+          customerName: "Tariq Mahmud",
+          phone: "01711223344",
+          detail: "Tanguar Haor (2 Persons × ৳17,500)",
+          travelDate: "2026-12-12",
+          amount: 35000,
+          paid: 25000,
+          status: "Confirmed"
+        },
+        {
+          id: "BK-2026-02",
+          type: "Tour Package",
+          packageId: "pkg-saint-martin",
+          customerName: "Nusrat Jahan",
+          phone: "01819887766",
+          detail: "Saint Martin's Island (1 Person × ৳18,200)",
+          travelDate: "2026-12-18",
+          amount: 18200,
+          paid: 18200,
+          status: "Confirmed"
+        },
+        {
+          id: "BK-2026-03",
+          type: "Visa Inquiry",
+          packageId: "",
+          customerName: "Rafiqul Islam",
+          phone: "01911556677",
+          detail: "Tourist Visa • Malaysia",
+          travelDate: "2026-12-25",
+          amount: 14500,
+          paid: 9100,
+          status: "Processing"
+        }
+      ],
+      flights: [
+        { id: "FLT-501", pnr: "AC9X4K", passenger: "Tariq Mahmud", route: "DAC → CXB", airline: "Biman Bangladesh", fare: 7800, cost: 6900, status: "Issued" },
+        { id: "FLT-502", pnr: "US4M2P", passenger: "Nusrat Jahan", route: "DAC → DXB", airline: "US-Bangla", fare: 48500, cost: 44800, status: "Issued" }
+      ],
+      visas: [
+        { id: "VIS-801", applicant: "Rafiqul Islam", country: "Malaysia", visaType: "Tourist Visa", fee: 14500, paid: 9100, status: "Submitted to Embassy" },
+        { id: "VIS-802", applicant: "Tariq Mahmud", country: "Saudi Arabia", visaType: "Umrah Visa", fee: 22000, paid: 22000, status: "Approved" }
+      ],
+      hotels: [
+        { id: "HTL-301", name: "Niladri Eco Resort & Houseboat", location: "Tanguar Haor, Sunamganj", roomType: "Deluxe Cabin", nights: 1, rate: 12000, status: "Reserved" },
+        { id: "HTL-302", name: "Blue Marine Beach Resort", location: "Saint Martin's Island", roomType: "Sea View Room", nights: 2, rate: 4000, status: "Reserved" }
+      ],
+      transactions: [
+        { id: "TXN-901", date: "2026-11-20", type: "Income", account: "bKash", category: "Tour Booking", party: "Tariq Mahmud", amount: 25000, note: "Advance for Tanguar Haor" },
+        { id: "TXN-902", date: "2026-11-22", type: "Income", account: "Bank Transfer", category: "Tour Booking", party: "Nusrat Jahan", amount: 18200, note: "Full payment Saint Martin's" },
+        { id: "TXN-903", date: "2026-11-24", type: "Expense", account: "Cash", category: "Bus & Boat Advance", party: "Transport Desk", amount: 15600, note: "Bus ticket allocation" }
+      ],
+      invoices: [
+        {
+          id: "INV-2026-1001",
+          docType: "Tour Package Invoice",
+          date: "2026-11-25",
+          customerName: "Tariq Mahmud",
+          customerPhone: "01711223344",
+          customerEmail: "tariq@example.com",
+          packageId: "pkg-tanguar-haor",
+          persons: 2,
+          unitRate: 17500,
+          discount: 0,
+          paid: 25000,
+          paymentMethod: "bKash",
+          includeBreakdown: true,
+          notes: "Includes 1-person cost sheet breakdown for Tanguar Haor.",
+          items: [{ desc: "Tanguar Haor (AC Bus & Traditional Houseboat) - 2 Persons", qty: 2, rate: 17500 }]
+        }
+      ],
+      suppliers: [
+        { id: "SUP-01", name: "Haor Cruiser & Boat Syndicate", service: "Houseboat & Trawler", contact: "01715001122", balance: 12000 },
+        { id: "SUP-02", name: "Coastal AC Coach Lines", service: "Intercity AC Bus", contact: "01816002233", balance: 8500 }
+      ],
+      staff: [
+        { id: "STF-01", name: "Ashraful Karim", role: "Super Admin", phone: "01711000001", salary: 65000, status: "Active" },
+        { id: "STF-02", name: "Farhana Akter", role: "Accountant", phone: "01711000002", salary: 42000, status: "Active" },
+        { id: "STF-03", name: "Mehedi Hasan", role: "Booking Officer", phone: "01711000003", salary: 32000, status: "Active" }
+      ],
+      notifications: [
+        { id: "N-1", title: "8 Domestic Cost Sheets Active", text: "All 8 domestic packages use exact per-person cost calculations.", read: false, time: "Just now" },
+        { id: "N-2", title: "Invoice INV-2026-1001 Ready", text: "Printable A4 invoice with ACS CONSULTANCY logo is available.", read: false, time: "10m ago" }
+      ],
+      auditLogs: [
+        { id: "AUD-1", time: "2026-11-26 10:00", actor: "Super Admin", action: "Initialized ACS CONSULTANCY TAMS with 8 domestic packages" }
+      ]
+    };
+  }
+
+  let state = loadState();
+  let deferredInstallPrompt = null;
+  let activeBreakdownPkgId = null;
+  let crudContext = { entity: null, editId: null };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createInitialState();
+      const parsed = JSON.parse(raw);
+      const base = createInitialState();
+      return {
+        ...base,
+        ...parsed,
+        agency: { ...base.agency, ...(parsed.agency || {}) },
+        packages: Array.isArray(parsed.packages) && parsed.packages.length ? parsed.packages : base.packages,
+        intlPackages: Array.isArray(parsed.intlPackages) && parsed.intlPackages.length ? parsed.intlPackages : base.intlPackages
+      };
+    } catch (e) {
+      return createInitialState();
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      showToast("Storage quota warning—export JSON backup.", "error");
+    }
+  }
+
+  function addAuditLog(action) {
+    state.auditLogs.unshift({
+      id: "AUD-" + Date.now(),
+      time: new Date().toLocaleString(),
+      actor: state.activeRole,
+      action
+    });
+    if (state.auditLogs.length > 150) state.auditLogs.length = 150;
+  }
+
+  function addNotification(title, text) {
+    state.notifications.unshift({
+      id: "N-" + Date.now(),
+      title,
+      text,
+      read: false,
+      time: "Just now"
+    });
+  }
+
+  function showToast(msg, type = "info") {
+    const wrap = document.getElementById("toastWrap");
+    if (!wrap) return;
+    const el = document.createElement("div");
+    el.className = `toast ${type}`;
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(6px)";
+      setTimeout(() => el.remove(), 220);
+    }, 3000);
+  }
+
+  function formatMoney(bdtAmount) {
+    const num = Number(bdtAmount) || 0;
+    const cur = CURRENCY_RATES[state.currency] || CURRENCY_RATES.BDT;
+    const converted = num * cur.rate;
+    const formatted = cur.code === "BDT"
+      ? Math.round(converted).toLocaleString("en-IN")
+      : converted.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return `${cur.symbol}${formatted}`;
+  }
+
+  function formatBDT(n) {
+    return "৳" + (Number(n) || 0).toLocaleString("en-IN");
+  }
+
+  /* Render ACS CONSULTANCY Brand Logo into all slots */
+  function renderBrandLogos() {
+    const tpl = document.getElementById("acsLogoTemplate");
+    document.querySelectorAll("[data-brand-slot]").forEach(slot => {
+      slot.innerHTML = "";
+      if (state.agency.customLogoDataUrl) {
+        const img = document.createElement("img");
+        img.src = state.agency.customLogoDataUrl;
+        img.alt = state.agency.name + " Logo";
+        img.className = "brand-custom-img";
+        slot.appendChild(img);
+      } else if (tpl) {
+        const clone = tpl.content.cloneNode(true);
+        if (slot.dataset.brandSlot === "modal-small") {
+          const svg = clone.querySelector("svg");
+          if (svg) svg.classList.add("sm");
+        }
+        slot.appendChild(clone);
+      }
+    });
+  }
+
+  function getBrandLogoHTML(sizeClass = "") {
+    if (state.agency.customLogoDataUrl) {
+      return `<img src="${state.agency.customLogoDataUrl}" alt="ACS CONSULTANCY Logo" class="brand-custom-img" />`;
+    }
+    const tpl = document.getElementById("acsLogoTemplate");
+    if (!tpl) return "<strong>ACS CONSULTANCY</strong>";
+    const div = document.createElement("div");
+    div.appendChild(tpl.content.cloneNode(true));
+    if (sizeClass) {
+      const svg = div.querySelector("svg");
+      if (svg) svg.classList.add(sizeClass);
+    }
+    return div.innerHTML;
+  }
+
+  /* Theme & Currency */
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    const icon = document.getElementById("themeIcon");
+    const label = document.getElementById("themeLabel");
+    if (state.theme === "dark") {
+      if (icon) icon.textContent = "☀️";
+      if (label) label.textContent = "Light";
+    } else {
+      if (icon) icon.textContent = "🌙";
+      if (label) label.textContent = "Dark";
+    }
+  }
+
+  window.toggleTheme = function () {
+    state.theme = state.theme === "light" ? "dark" : "light";
+    applyTheme();
+    saveState();
+    if (state.appMode === "admin") renderTamsSection();
+  };
+
+  window.changeCurrency = function (code) {
+    if (CURRENCY_RATES[code]) {
+      state.currency = code;
+      saveState();
+      renderAll();
+      showToast(`Display currency set to ${code}`);
+    }
+  };
+
+  /* Mode Switcher */
+  window.setAppMode = function (mode) {
+    state.appMode = mode;
+    saveState();
+    const pubEl = document.getElementById("publicPortalView");
+    const admEl = document.getElementById("adminTamsView");
+    const pubBtn = document.getElementById("modePublicBtn");
+    const admBtn = document.getElementById("modeAdminBtn");
+    const mHome = document.getElementById("mNavHome");
+    const mAdmin = document.getElementById("mNavAdmin");
+
+    if (mode === "admin") {
+      pubEl.style.display = "none";
+      admEl.style.display = "grid";
+      pubBtn.classList.remove("active");
+      admBtn.classList.add("active");
+      mHome.classList.remove("active");
+      mAdmin.classList.add("active");
+      renderTamsSection();
+      setTimeout(drawCharts, 60);
+    } else {
+      pubEl.style.display = "block";
+      admEl.style.display = "none";
+      pubBtn.classList.add("active");
+      admBtn.classList.remove("active");
+      mHome.classList.add("active");
+      mAdmin.classList.remove("active");
+    }
+  };
+
+  /* Public Portal Rendering */
+  function populatePackageDropdowns() {
+    const qSel = document.getElementById("quickPkgSelect");
+    const bSel = document.getElementById("bkPackageId");
+    const options = state.packages.map(p =>
+      `<option value="${p.id}">${p.name} (${formatMoney(p.perPersonCost)}/person)</option>`
+    ).join("");
+    if (qSel) {
+      const prev = qSel.value;
+      qSel.innerHTML = options;
+      if (prev && state.packages.some(p => p.id === prev)) qSel.value = prev;
+    }
+    if (bSel) {
+      const prev = bSel.value;
+      bSel.innerHTML = options;
+      if (prev && state.packages.some(p => p.id === prev)) bSel.value = prev;
+    }
+    updateQuickEstimator();
+  }
+
+  window.updateQuickEstimator = function () {
+    const pkgId = document.getElementById("quickPkgSelect")?.value;
+    const persons = Math.max(1, Number(document.getElementById("quickPersonsInput")?.value) || 1);
+    const pkg = state.packages.find(p => p.id === pkgId) || state.packages[0];
+    const out = document.getElementById("quickEstTotal");
+    if (pkg && out) {
+      out.textContent = formatMoney(pkg.perPersonCost * persons);
+    }
+  };
+
+  window.bookSelectedQuickPackage = function () {
+    const pkgId = document.getElementById("quickPkgSelect")?.value;
+    const persons = Math.max(1, Number(document.getElementById("quickPersonsInput")?.value) || 1);
+    openBookingModal(pkgId, persons);
+  };
+
+  window.filterPackages = function (cat, btnEl) {
+    state.publicPkgFilter = cat;
+    document.querySelectorAll("#pkgCategoryFilters .chip-btn").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    renderPublicPackages();
+  };
+
+  function renderPublicPackages() {
+    const grid = document.getElementById("publicPackagesGrid");
+    if (!grid) return;
+    const q = (document.getElementById("publicSearchInput")?.value || "").trim().toLowerCase();
+
+    const filtered = state.packages.filter(p => {
+      const catMatch = state.publicPkgFilter === "ALL" || p.category === state.publicPkgFilter;
+      const textMatch = !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.subtitle.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.highlights.some(h => h.toLowerCase().includes(q));
+      return catMatch && textMatch;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;">No tour packages match your filter.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => `
+      <article class="pkg-card">
+        <div class="pkg-banner" style="background:${p.gradient};">
+          <div class="pkg-badge-row">
+            <span class="pkg-tag">${p.category}</span>
+            <span class="pkg-tag">${p.duration}</span>
+          </div>
+          <div style="font-size:12px;opacity:0.92;">Sheet Ref: ${p.groupSize}P Sheet (${formatBDT(p.sheetGrandTotal)})</div>
+        </div>
+        <div class="pkg-body">
+          <div>
+            <h3 class="pkg-title">${escapeHtml(p.name)}</h3>
+            <p class="pkg-sub">${escapeHtml(p.subtitle)}</p>
+            <ul style="margin-top:10px;padding-left:16px;font-size:12.5px;color:var(--muted);">
+              ${p.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div>
+            <div class="pkg-price-box" style="margin-bottom:10px;">
+              <div>
+                <div style="font-size:10.5px;text-transform:uppercase;font-weight:700;color:var(--muted);">1-Person Cost</div>
+                <div class="pkg-per-person">${formatMoney(p.perPersonCost)} <small>/ person</small></div>
+              </div>
+              <div class="pkg-group-meta">
+                <strong>${p.items ? p.items.length : 0} Cost Items</strong>
+                <span>Verified Sheet</span>
+              </div>
+            </div>
+            <div class="pkg-actions">
+              <button type="button" class="btn-outline" style="justify-content:center;" onclick="openBreakdownModal('${p.id}')">
+                📋 1-Person Breakdown
+              </button>
+              <button type="button" class="btn-orange" style="justify-content:center;" onclick="openBookingModal('${p.id}', 1)">
+                Book Package
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function renderIntlPackages() {
+    const grid = document.getElementById("intlPackagesGrid");
+    if (!grid) return;
+    grid.innerHTML = state.intlPackages.map(p => `
+      <article class="pkg-card">
+        <div class="pkg-banner" style="background:${p.gradient};">
+          <div class="pkg-badge-row">
+            <span class="pkg-tag">${p.category}</span>
+            <span class="pkg-tag">${p.duration}</span>
+          </div>
+          <div style="font-size:12px;opacity:0.92;">ACS CONSULTANCY Curated</div>
+        </div>
+        <div class="pkg-body">
+          <div>
+            <h3 class="pkg-title">${escapeHtml(p.name)}</h3>
+            <p class="pkg-sub">${escapeHtml(p.subtitle)}</p>
+            <ul style="margin-top:10px;padding-left:16px;font-size:12.5px;color:var(--muted);">
+              ${p.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join("")}
+            </ul>
+          </div>
+          <div>
+            <div class="pkg-price-box" style="margin-bottom:10px;">
+              <div>
+                <div style="font-size:10.5px;text-transform:uppercase;font-weight:700;color:var(--muted);">Starting From</div>
+                <div class="pkg-per-person">${formatMoney(p.perPersonCost)} <small>/ person</small></div>
+              </div>
+              <div class="pkg-group-meta">
+                <strong>Full Support</strong>
+                <span>Custom Dates</span>
+              </div>
+            </div>
+            <button type="button" class="btn-primary" style="width:100%;justify-content:center;" onclick="submitQuickIntlInquiry('${escapeHtml(p.name)}', ${p.perPersonCost})">
+              Inquire About ${escapeHtml(p.category)}
+            </button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  window.submitQuickIntlInquiry = function (pkgName, estRate) {
+    state.bookings.unshift({
+      id: "BK-" + Date.now().toString().slice(-5),
+      type: "Package Inquiry",
+      packageId: "",
+      customerName: "Walk-in / Portal Guest",
+      phone: state.agency.phone,
+      detail: `${pkgName} (Est. ${formatBDT(estRate)}/person)`,
+      travelDate: new Date().toISOString().slice(0, 10),
+      amount: estRate,
+      paid: 0,
+      status: "Pending"
+    });
+    addNotification("New Package Inquiry", `Inquiry logged for ${pkgName}.`);
+    addAuditLog(`Logged public inquiry for ${pkgName}`);
+    saveState();
+    updateBadges();
+    showToast(`Inquiry logged for ${pkgName}! View in Admin TAMS → Bookings.`);
+  };
+
+  /* Service Desk Tabs (Flight, Visa, Hotel, Umrah) */
+  window.switchServiceTab = function (tab, btnEl) {
+    state.activeServiceTab = tab;
+    document.querySelectorAll(".service-tabs .chip-btn").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    renderServiceDesk();
+  };
+
+  function renderServiceDesk() {
+    const box = document.getElementById("serviceDeskContainer");
+    if (!box) return;
+    const tab = state.activeServiceTab;
+
+    if (tab === "flight") {
+      box.innerHTML = `
+        <h3 style="margin-bottom:12px;font-size:16px;">Flight Ticket Request</h3>
+        <form onsubmit="submitServiceInquiry(event, 'Flight Request')" class="form-grid">
+          <div class="form-group"><label>Passenger Name *</label><input name="name" class="input" required placeholder="Full Name" /></div>
+          <div class="form-group"><label>Phone *</label><input name="phone" class="input" required placeholder="017XXXXXXXX" /></div>
+          <div class="form-group"><label>Route (e.g. DAC - DXB) *</label><input name="detail" class="input" required placeholder="DAC - CXB" /></div>
+          <div class="form-group"><label>Travel Date *</label><input name="date" type="date" class="input" required /></div>
+          <div class="form-group"><label>Estimated Budget (BDT)</label><input name="amount" type="number" class="input" value="12000" /></div>
+          <div class="form-group" style="justify-content:flex-end;"><button type="submit" class="btn-primary" style="justify-content:center;">Submit Flight Request</button></div>
+        </form>
+      `;
+    } else if (tab === "visa") {
+      box.innerHTML = `
+        <h3 style="margin-bottom:12px;font-size:16px;">Visa Processing Inquiry</h3>
+        <form onsubmit="submitServiceInquiry(event, 'Visa Inquiry')" class="form-grid">
+          <div class="form-group"><label>Applicant Name *</label><input name="name" class="input" required placeholder="Full Name" /></div>
+          <div class="form-group"><label>Phone *</label><input name="phone" class="input" required placeholder="017XXXXXXXX" /></div>
+          <div class="form-group"><label>Country &amp; Visa Type *</label><input name="detail" class="input" required placeholder="Malaysia - Tourist Visa" /></div>
+          <div class="form-group"><label>Target Date *</label><input name="date" type="date" class="input" required /></div>
+          <div class="form-group"><label>Estimated Fee (BDT)</label><input name="amount" type="number" class="input" value="15000" /></div>
+          <div class="form-group" style="justify-content:flex-end;"><button type="submit" class="btn-primary" style="justify-content:center;">Submit Visa Inquiry</button></div>
+        </form>
+      `;
+    } else if (tab === "hotel") {
+      box.innerHTML = `
+        <h3 style="margin-bottom:12px;font-size:16px;">Hotel &amp; Transport Reservation</h3>
+        <form onsubmit="submitServiceInquiry(event, 'Hotel Request')" class="form-grid">
+          <div class="form-group"><label>Guest Name *</label><input name="name" class="input" required placeholder="Full Name" /></div>
+          <div class="form-group"><label>Phone *</label><input name="phone" class="input" required placeholder="017XXXXXXXX" /></div>
+          <div class="form-group"><label>Destination &amp; Room Type *</label><input name="detail" class="input" required placeholder="Cox's Bazar - Deluxe Sea View" /></div>
+          <div class="form-group"><label>Check-in Date *</label><input name="date" type="date" class="input" required /></div>
+          <div class="form-group"><label>Estimated Cost (BDT)</label><input name="amount" type="number" class="input" value="10000" /></div>
+          <div class="form-group" style="justify-content:flex-end;"><button type="submit" class="btn-primary" style="justify-content:center;">Request Reservation</button></div>
+        </form>
+      `;
+    } else {
+      box.innerHTML = `
+        <h3 style="margin-bottom:12px;font-size:16px;">Umrah Package Inquiry</h3>
+        <form onsubmit="submitServiceInquiry(event, 'Umrah Inquiry')" class="form-grid">
+          <div class="form-group"><label>Pilgrim Name *</label><input name="name" class="input" required placeholder="Full Name" /></div>
+          <div class="form-group"><label>Phone *</label><input name="phone" class="input" required placeholder="017XXXXXXXX" /></div>
+          <div class="form-group"><label>Package Tier &amp; Pilgrims *</label><input name="detail" class="input" required placeholder="10 Days Makkah & Madinah - 2 Pilgrims" /></div>
+          <div class="form-group"><label>Preferred Departure *</label><input name="date" type="date" class="input" required /></div>
+          <div class="form-group"><label>Estimated Total (BDT)</label><input name="amount" type="number" class="input" value="138000" /></div>
+          <div class="form-group" style="justify-content:flex-end;"><button type="submit" class="btn-orange" style="justify-content:center;">Submit Umrah Inquiry</button></div>
+        </form>
+      `;
+    }
+  }
+
+  window.submitServiceInquiry = function (e, type) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const name = fd.get("name").trim();
+    const phone = fd.get("phone").trim();
+    const detail = fd.get("detail").trim();
+    const travelDate = fd.get("date");
+    const amount = Number(fd.get("amount")) || 0;
+
+    state.bookings.unshift({
+      id: "BK-" + Date.now().toString().slice(-5),
+      type,
+      packageId: "",
+      customerName: name,
+      phone,
+      detail,
+      travelDate,
+      amount,
+      paid: 0,
+      status: "Pending"
+    });
+    ensureCustomerExists(name, phone, "", amount);
+    addNotification(`New ${type}`, `${name} submitted: ${detail}`);
+    addAuditLog(`Received ${type} from ${name}`);
+    saveState();
+    updateBadges();
+    e.target.reset();
+    showToast(`${type} submitted! It is now visible in Admin TAMS.`);
+  };
+
+  function ensureCustomerExists(name, phone, email = "", addedAmount = 0, addedDue = 0) {
+    const existing = state.customers.find(c => c.phone === phone || c.name.toLowerCase() === name.toLowerCase());
+    if (existing) {
+      existing.totalSpent = (Number(existing.totalSpent) || 0) + (Number(addedAmount) || 0);
+      existing.due = (Number(existing.due) || 0) + (Number(addedDue) || 0);
+    } else {
+      state.customers.unshift({
+        id: "CUST-" + Date.now().toString().slice(-4),
+        name,
+        phone,
+        email: email || "",
+        city: "Bangladesh",
+        passport: "",
+        totalSpent: Number(addedAmount) || 0,
+        due: Number(addedDue) || 0
+      });
+    }
+  }
+
+  /* 1-Person Cost Breakdown Modal */
+  window.openBreakdownModal = function (pkgId) {
+    const pkg = state.packages.find(p => p.id === pkgId);
+    if (!pkg) return;
+    activeBreakdownPkgId = pkg.id;
+
+    document.getElementById("breakdownModalTitle").textContent = `${pkg.name} — 1-Person Cost Breakdown`;
+    const body = document.getElementById("breakdownModalBody");
+
+    const rowsHtml = (pkg.items || []).map((it, idx) => {
+      const perPersonItem = pkg.groupSize > 1 ? Math.round(it.totalCost / pkg.groupSize) : it.totalCost;
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(it.category)}</strong></td>
+          <td>${escapeHtml(it.desc)}</td>
+          <td class="num">${formatBDT(it.unitCost)}</td>
+          <td class="num">${it.qty}</td>
+          <td class="num"><strong>${formatBDT(it.totalCost)}</strong></td>
+          <td class="num" style="color:var(--orange);font-weight:700;">${formatBDT(perPersonItem)}</td>
+          <td><em>${escapeHtml(it.remarks || "")}</em></td>
+        </tr>
+      `;
+    }).join("");
+
+    body.innerHTML = `
+      <div class="doc-sheet" id="printableBreakdownSheet">
+        <div class="doc-top">
+          <div>
+            ${getBrandLogoHTML()}
+            <div style="font-size:12px;color:#475569;margin-top:6px;">
+              ${escapeHtml(state.agency.address)} • Tel: ${escapeHtml(state.agency.phone)} • ${escapeHtml(state.agency.email)}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:18px;font-weight:800;color:#1B365D;">${escapeHtml(pkg.name.toUpperCase())}</div>
+            <div style="font-size:12.5px;color:#475569;">${escapeHtml(pkg.subtitle)} • ${escapeHtml(pkg.duration)}</div>
+            <div style="margin-top:6px;font-size:13px;font-weight:700;color:#FF8C00;">1-Person Cost: ${formatMoney(pkg.perPersonCost)}</div>
+          </div>
+        </div>
+
+        <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13px;">
+          <strong>Cost Sheet Formula Note:</strong> ${escapeHtml(pkg.sheetNote)}
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SL</th>
+                <th>Category</th>
+                <th>Expense Item / Description</th>
+                <th class="num">Unit Cost</th>
+                <th class="num">Qty / Days</th>
+                <th class="num">Sheet Total</th>
+                <th class="num">1-Person Share</th>
+                <th>Remarks</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+
+        <div class="doc-total-box">
+          <div class="doc-total-row">
+            <span>Sheet Reference Total:</span>
+            <strong>${formatBDT(pkg.sheetGrandTotal)}</strong>
+          </div>
+          <div class="doc-total-row grand">
+            <span>Exact 1-Person Rate:</span>
+            <span>${formatMoney(pkg.perPersonCost)}</span>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const bookBtn = document.getElementById("breakdownBookBtn");
+    bookBtn.onclick = function () {
+      closeModal("breakdownModal");
+      openBookingModal(pkg.id, 1);
+    };
+
+    openModal("breakdownModal");
+  };
+
+  window.printBreakdownSheet = function () {
+    const modal = document.getElementById("breakdownModal");
+    modal.classList.add("printing-modal");
+    window.print();
+    setTimeout(() => modal.classList.remove("printing-modal"), 300);
+  };
+
+  /* Tour Booking Modal */
+  window.openQuickBookingModal = function () {
+    openBookingModal(state.packages[0]?.id, 1);
+  };
+
+  window.openBookingModal = function (pkgId, persons = 1) {
+    populatePackageDropdowns();
+    const sel = document.getElementById("bkPackageId");
+    if (pkgId && sel) sel.value = pkgId;
+    document.getElementById("bkPersons").value = Math.max(1, Number(persons) || 1);
+    document.getElementById("bkTravelDate").value = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+    document.getElementById("bkAdvance").value = 0;
+    recalcBookingModal();
+    openModal("bookingModal");
+  };
+
+  window.recalcBookingModal = function () {
+    const pkgId = document.getElementById("bkPackageId")?.value;
+    const persons = Math.max(1, Number(document.getElementById("bkPersons")?.value) || 1);
+    const advance = Math.max(0, Number(document.getElementById("bkAdvance")?.value) || 0);
+    const pkg = state.packages.find(p => p.id === pkgId) || state.packages[0];
+    const rate = pkg ? pkg.perPersonCost : 0;
+    const total = rate * persons;
+    const due = Math.max(0, total - advance);
+
+    document.getElementById("bkRatePerPerson").textContent = formatMoney(rate);
+    document.getElementById("bkTotalCost").textContent = formatMoney(total);
+    document.getElementById("bkDueBalance").textContent = formatMoney(due);
+  };
+
+  window.submitTourBooking = function (e) {
+    e.preventDefault();
+    const pkgId = document.getElementById("bkPackageId").value;
+    const pkg = state.packages.find(p => p.id === pkgId);
+    if (!pkg) return;
+
+    const persons = Math.max(1, Number(document.getElementById("bkPersons").value) || 1);
+    const travelDate = document.getElementById("bkTravelDate").value;
+    const advance = Math.max(0, Number(document.getElementById("bkAdvance").value) || 0);
+    const name = document.getElementById("bkCustName").value.trim();
+    const phone = document.getElementById("bkCustPhone").value.trim();
+    const email = document.getElementById("bkCustEmail").value.trim();
+    const payMethod = document.getElementById("bkPayMethod").value;
+    const notes = document.getElementById("bkNotes").value.trim();
+
+    const total = pkg.perPersonCost * persons;
+    const due = Math.max(0, total - advance);
+    const bkId = "BK-" + Date.now().toString().slice(-5);
+
+    state.bookings.unshift({
+      id: bkId,
+      type: "Tour Package",
+      packageId: pkg.id,
+      customerName: name,
+      phone,
+      detail: `${pkg.name} (${persons} ${persons > 1 ? "Persons" : "Person"} × ${formatBDT(pkg.perPersonCost)})`,
+      travelDate,
+      amount: total,
+      paid: advance,
+      status: due === 0 ? "Confirmed" : "Pending"
+    });
+
+    ensureCustomerExists(name, phone, email, total, due);
+
+    if (advance > 0) {
+      state.transactions.unshift({
+        id: "TXN-" + Date.now().toString().slice(-5),
+        date: new Date().toISOString().slice(0, 10),
+        type: "Income",
+        account: payMethod,
+        category: "Tour Booking",
+        party: name,
+        amount: advance,
+        note: `Booking ${bkId} - ${pkg.name} (${persons}P) ${notes ? "• " + notes : ""}`
+      });
+    }
+
+    const invId = "INV-" + Date.now().toString().slice(-5);
+    state.invoices.unshift({
+      id: invId,
+      docType: "Tour Package Invoice",
+      date: new Date().toISOString().slice(0, 10),
+      customerName: name,
+      customerPhone: phone,
+      customerEmail: email,
+      packageId: pkg.id,
+      persons,
+      unitRate: pkg.perPersonCost,
+      discount: 0,
+      paid: advance,
+      paymentMethod: payMethod,
+      includeBreakdown: true,
+      notes: notes || `Booking Ref: ${bkId} • Travel Date: ${travelDate}`,
+      items: [{ desc: `${pkg.name} (${pkg.subtitle}) - ${persons} Person(s)`, qty: persons, rate: pkg.perPersonCost }]
+    });
+
+    addNotification("New Tour Booking", `${name} booked ${pkg.name} for ${persons} person(s) (${formatBDT(total)}).`);
+    addAuditLog(`Created tour booking ${bkId} for ${name} (${pkg.name} × ${persons})`);
+    saveState();
+    updateBadges();
+    closeModal("bookingModal");
+    e.target.reset();
+    showToast(`Booking ${bkId} confirmed! Invoice ${invId} generated.`, "success");
+    openInvoiceViewer(invId);
+  };
+
+  /* Invoice & Receipt Builder + Viewer */
+  window.openInvoiceBuilderModal = function (editInvId = null) {
+    const existing = editInvId ? state.invoices.find(i => i.id === editInvId) : null;
+    const defaultPkg = existing?.packageId
+      ? state.packages.find(p => p.id === existing.packageId) || state.packages[0]
+      : state.packages[0];
+
+    document.getElementById("invoiceModalTitle").textContent = existing
+      ? `Edit Invoice (${existing.id})`
+      : "Create Invoice / Receipt / Voucher";
+
+    const pkgOptions = `<option value="">-- Custom / Non-Package Item --</option>` +
+      state.packages.map(p => `<option value="${p.id}" ${existing?.packageId === p.id ? "selected" : ""}>${p.name} (${formatBDT(p.perPersonCost)}/person)</option>`).join("");
+
+    const docTypes = [
+      "Sales Invoice",
+      "Tour Package Invoice",
+      "Money Receipt",
+      "Payment Voucher",
+      "Expense Voucher",
+      "Flight Invoice",
+      "Visa Invoice",
+      "Customer Statement"
+    ];
+
+    const body = document.getElementById("invoiceModalBody");
+    body.innerHTML = `
+      <form id="invoiceBuilderForm" onsubmit="saveInvoiceFromBuilder(event, '${existing ? existing.id : ""}')">
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="form-group">
+            <label>Document Type</label>
+            <select id="invDocType" class="select">
+              ${docTypes.map(t => `<option value="${t}" ${existing?.docType === t ? "selected" : ""}>${t}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Document Date</label>
+            <input id="invDate" type="date" class="input" value="${existing?.date || new Date().toISOString().slice(0, 10)}" required />
+          </div>
+          <div class="form-group">
+            <label>Auto Tour Package Selector</label>
+            <select id="invPkgSelect" class="select" onchange="applyTourPackageToInvoice()">
+              ${pkgOptions}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Persons / Quantity</label>
+            <input id="invPersons" type="number" min="1" max="200" class="input" value="${existing?.persons || 1}" oninput="recalcInvoiceBuilder()" />
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="form-group">
+            <label>Customer / Party Name *</label>
+            <input id="invCustName" type="text" class="input" required value="${escapeHtml(existing?.customerName || "")}" placeholder="Customer Full Name" />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input id="invCustPhone" type="text" class="input" value="${escapeHtml(existing?.customerPhone || "")}" placeholder="017XXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label>Item / Service Description *</label>
+            <input id="invItemDesc" type="text" class="input" required value="${escapeHtml(existing?.items?.[0]?.desc || `${defaultPkg.name} (${defaultPkg.subtitle})`)}" />
+          </div>
+          <div class="form-group">
+            <label>Unit Rate (BDT)</label>
+            <input id="invUnitRate" type="number" min="0" step="1" class="input" value="${existing?.unitRate ?? defaultPkg.perPersonCost}" oninput="recalcInvoiceBuilder()" />
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="form-group">
+            <label>Discount (BDT)</label>
+            <input id="invDiscount" type="number" min="0" step="1" class="input" value="${existing?.discount || 0}" oninput="recalcInvoiceBuilder()" />
+          </div>
+          <div class="form-group">
+            <label>Paid Amount (BDT)</label>
+            <input id="invPaid" type="number" min="0" step="1" class="input" value="${existing?.paid || 0}" oninput="recalcInvoiceBuilder()" />
+          </div>
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select id="invPayMethod" class="select">
+              ${["Cash", "bKash", "Nagad", "Bank Transfer", "Card"].map(m => `<option value="${m}" ${existing?.paymentMethod === m ? "selected" : ""}>${m}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);">
+              <input id="invIncludeBreakdown" type="checkbox" ${(existing ? existing.includeBreakdown : true) ? "checked" : ""} />
+              <span>Include 1-Person Cost Breakdown in Print/PDF</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Remarks / Notes</label>
+          <input id="invNotes" type="text" class="input" value="${escapeHtml(existing?.notes || "")}" placeholder="Optional terms or notes..." />
+        </div>
+
+        <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div><small style="color:var(--muted);">Subtotal:</small> <strong id="invCalcSub">৳0</strong></div>
+          <div><small style="color:var(--muted);">Net Total:</small> <strong id="invCalcNet" style="color:var(--navy);">৳0</strong></div>
+          <div><small style="color:var(--muted);">Due Balance:</small> <strong id="invCalcDue" style="color:var(--danger);">৳0</strong></div>
+        </div>
+
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn-outline" onclick="closeModal('invoiceModal')">Cancel</button>
+          <button type="submit" class="btn-orange">Save &amp; Preview Document</button>
+        </div>
+      </form>
+    `;
+
+    document.getElementById("invoiceModalFoot").innerHTML = "";
+    recalcInvoiceBuilder();
+    openModal("invoiceModal");
+  };
+
+  window.applyTourPackageToInvoice = function () {
+    const pkgId = document.getElementById("invPkgSelect")?.value;
+    if (!pkgId) return;
+    const pkg = state.packages.find(p => p.id === pkgId);
+    if (!pkg) return;
+    const persons = Math.max(1, Number(document.getElementById("invPersons")?.value) || 1);
+    document.getElementById("invUnitRate").value = pkg.perPersonCost;
+    document.getElementById("invItemDesc").value = `${pkg.name} (${pkg.subtitle}) - ${persons} Person(s)`;
+    recalcInvoiceBuilder();
+  };
+
+  window.recalcInvoiceBuilder = function () {
+    const qty = Math.max(1, Number(document.getElementById("invPersons")?.value) || 1);
+    const rate = Math.max(0, Number(document.getElementById("invUnitRate")?.value) || 0);
+    const disc = Math.max(0, Number(document.getElementById("invDiscount")?.value) || 0);
+    const paid = Math.max(0, Number(document.getElementById("invPaid")?.value) || 0);
+    const sub = qty * rate;
+    const net = Math.max(0, sub - disc);
+    const due = Math.max(0, net - paid);
+
+    document.getElementById("invCalcSub").textContent = formatBDT(sub);
+    document.getElementById("invCalcNet").textContent = formatBDT(net);
+    document.getElementById("invCalcDue").textContent = formatBDT(due);
+  };
+
+  window.saveInvoiceFromBuilder = function (e, existingId) {
+    e.preventDefault();
+    const docType = document.getElementById("invDocType").value;
+    const date = document.getElementById("invDate").value;
+    const packageId = document.getElementById("invPkgSelect").value;
+    const persons = Math.max(1, Number(document.getElementById("invPersons").value) || 1);
+    const customerName = document.getElementById("invCustName").value.trim();
+    const customerPhone = document.getElementById("invCustPhone").value.trim();
+    const desc = document.getElementById("invItemDesc").value.trim();
+    const unitRate = Math.max(0, Number(document.getElementById("invUnitRate").value) || 0);
+    const discount = Math.max(0, Number(document.getElementById("invDiscount").value) || 0);
+    const paid = Math.max(0, Number(document.getElementById("invPaid").value) || 0);
+    const paymentMethod = document.getElementById("invPayMethod").value;
+    const includeBreakdown = document.getElementById("invIncludeBreakdown").checked;
+    const notes = document.getElementById("invNotes").value.trim();
+
+    const id = existingId || ("INV-" + Date.now().toString().slice(-5));
+    const record = {
+      id,
+      docType,
+      date,
+      customerName,
+      customerPhone,
+      customerEmail: "",
+      packageId,
+      persons,
+      unitRate,
+      discount,
+      paid,
+      paymentMethod,
+      includeBreakdown,
+      notes,
+      items: [{ desc, qty: persons, rate: unitRate }]
+    };
+
+    const idx = state.invoices.findIndex(i => i.id === existingId);
+    if (idx >= 0) {
+      state.invoices[idx] = record;
+      addAuditLog(`Updated invoice ${id}`);
+    } else {
+      state.invoices.unshift(record);
+      addAuditLog(`Created ${docType} ${id} for ${customerName}`);
+    }
+
+    saveState();
+    openInvoiceViewer(id);
+    if (state.appMode === "admin") renderTamsSection();
+    showToast(`${docType} ${id} saved!`, "success");
+  };
+
+  window.openInvoiceViewer = function (invId) {
+    const inv = state.invoices.find(i => i.id === invId);
+    if (!inv) return;
+
+    document.getElementById("invoiceModalTitle").textContent = `${inv.docType} — ${inv.id}`;
+    const subtotal = (inv.items || []).reduce((sum, it) => sum + ((Number(it.qty) || 1) * (Number(it.rate) || 0)), 0);
+    const netTotal = Math.max(0, subtotal - (Number(inv.discount) || 0));
+    const due = Math.max(0, netTotal - (Number(inv.paid) || 0));
+    const pkg = inv.packageId ? state.packages.find(p => p.id === inv.packageId) : null;
+
+    let breakdownSectionHtml = "";
+    if (inv.includeBreakdown && pkg && Array.isArray(pkg.items)) {
+      breakdownSectionHtml = `
+        <div style="margin-top:18px;padding-top:14px;border-top:1px dashed #CBD5E1;">
+          <div style="font-size:13px;font-weight:800;color:#1B365D;margin-bottom:8px;">
+            1-Person Cost Breakdown Reference — ${escapeHtml(pkg.name)} (${formatBDT(pkg.perPersonCost)} / person)
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Expense Item</th>
+                  <th class="num">Sheet Total</th>
+                  <th class="num">1-Person Share</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${pkg.items.map(it => {
+                  const pp = pkg.groupSize > 1 ? Math.round(it.totalCost / pkg.groupSize) : it.totalCost;
+                  return `<tr><td>${escapeHtml(it.category)}</td><td>${escapeHtml(it.desc)}</td><td class="num">${formatBDT(it.totalCost)}</td><td class="num">${formatBDT(pp)}</td></tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById("invoiceModalBody").innerHTML = `
+      <div class="doc-sheet" id="printableInvoiceSheet">
+        <div class="doc-top">
+          <div>
+            ${getBrandLogoHTML()}
+            <div style="font-size:12px;color:#475569;margin-top:6px;">
+              ${escapeHtml(state.agency.address)} • ${escapeHtml(state.agency.phone)} • ${escapeHtml(state.agency.email)}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:19px;font-weight:800;color:#1B365D;">${escapeHtml(inv.docType.toUpperCase())}</div>
+            <div style="font-size:13px;color:#334155;">No: <strong>${escapeHtml(inv.id)}</strong></div>
+            <div style="font-size:12.5px;color:#64748B;">Date: ${escapeHtml(inv.date)}</div>
+          </div>
+        </div>
+
+        <div class="doc-meta-grid">
+          <div>
+            <div style="font-size:11px;text-transform:uppercase;color:#64748B;font-weight:700;">Billed To</div>
+            <div style="font-size:15px;font-weight:700;color:#0F172A;margin-top:2px;">${escapeHtml(inv.customerName)}</div>
+            <div>Phone: ${escapeHtml(inv.customerPhone || "N/A")}</div>
+          </div>
+          <div>
+            <div style="font-size:11px;text-transform:uppercase;color:#64748B;font-weight:700;">Payment &amp; Status</div>
+            <div>Method: <strong>${escapeHtml(inv.paymentMethod || "Cash")}</strong></div>
+            <div>Status: <strong>${due === 0 ? "PAID" : (inv.paid > 0 ? "PARTIAL" : "DUE")}</strong></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th class="num">Qty / Persons</th>
+                <th class="num">Unit Rate</th>
+                <th class="num">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${(inv.items || []).map(it => `
+                <tr>
+                  <td>${escapeHtml(it.desc)}</td>
+                  <td class="num">${it.qty}</td>
+                  <td class="num">${formatBDT(it.rate)}</td>
+                  <td class="num"><strong>${formatBDT((Number(it.qty) || 1) * (Number(it.rate) || 0))}</strong></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="doc-total-box">
+          <div class="doc-total-row"><span>Subtotal:</span><span>${formatBDT(subtotal)}</span></div>
+          <div class="doc-total-row"><span>Discount:</span><span>-${formatBDT(inv.discount || 0)}</span></div>
+          <div class="doc-total-row grand"><span>Net Total:</span><span>${formatBDT(netTotal)}</span></div>
+          <div class="doc-total-row"><span>Paid Amount:</span><span style="color:#0F9D58;font-weight:700;">${formatBDT(inv.paid || 0)}</span></div>
+          <div class="doc-total-row"><span>Balance Due:</span><span style="color:#DC2626;font-weight:700;">${formatBDT(due)}</span></div>
+        </div>
+
+        ${inv.notes ? `<div style="margin-top:14px;font-size:12.5px;color:#475569;"><strong>Notes:</strong> ${escapeHtml(inv.notes)}</div>` : ""}
+        ${breakdownSectionHtml}
+      </div>
+    `;
+
+    document.getElementById("invoiceModalFoot").innerHTML = `
+      <button type="button" class="btn-outline" onclick="openInvoiceBuilderModal('${inv.id}')">✏️ Edit</button>
+      <button type="button" class="btn-primary" onclick="printCurrentInvoice()">🖨️ Print / Save PDF</button>
+    `;
+
+    openModal("invoiceModal");
+  };
+
+  window.printCurrentInvoice = function () {
+    const modal = document.getElementById("invoiceModal");
+    modal.classList.add("printing-modal");
+    window.print();
+    setTimeout(() => modal.classList.remove("printing-modal"), 300);
+  };
+
+  /* Admin TAMS Navigation & Rendering */
+  window.switchTamsSection = function (sec, btnEl) {
+    state.tamsSection = sec;
+    saveState();
+    document.querySelectorAll(".tams-nav-btn").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    else {
+      const target = document.querySelector(`.tams-nav-btn[data-nav="${sec}"]`);
+      if (target) target.classList.add("active");
+    }
+    renderTamsSection();
+    if (sec === "dashboard" || sec === "reports") {
+      setTimeout(drawCharts, 60);
+    }
+  };
+
+  function getFinanceTotals() {
+    const income = state.transactions.filter(t => t.type === "Income").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+    const expense = state.transactions.filter(t => t.type === "Expense").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+    const bookingTotal = state.bookings.reduce((s, b) => s + (Number(b.amount) || 0), 0);
+    const bookingPaid = state.bookings.reduce((s, b) => s + (Number(b.paid) || 0), 0);
+    const due = Math.max(0, bookingTotal - bookingPaid);
+    return { income, expense, net: income - expense, due };
+  }
+
+  function renderTamsSection() {
+    const main = document.getElementById("tamsMainContent");
+    if (!main) return;
+    const sec = state.tamsSection;
+    const fin = getFinanceTotals();
+
+    if (sec === "dashboard") {
+      main.innerHTML = `
+        <div class="card-header" style="margin-bottom:16px;">
+          <div>
+            <h2 style="font-size:22px;font-weight:800;">ACS CONSULTANCY — TAMS Overview</h2>
+            <p style="font-size:13px;color:var(--muted);">Live operational metrics across bookings, customers, invoices, and cash ledger.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-orange" onclick="openBookingModal()">+ New Booking</button>
+            <button type="button" class="btn-primary" onclick="openInvoiceBuilderModal()">+ Create Invoice</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card green">
+            <div class="kpi-label">Total Ledger Income</div>
+            <div class="kpi-val">${formatMoney(fin.income)}</div>
+            <div class="kpi-sub">Cash, Bank &amp; Mobile Banking</div>
+          </div>
+          <div class="kpi-card orange">
+            <div class="kpi-label">Total Ledger Expenses</div>
+            <div class="kpi-val">${formatMoney(fin.expense)}</div>
+            <div class="kpi-sub">Operations &amp; Supplier Payouts</div>
+          </div>
+          <div class="kpi-card sky">
+            <div class="kpi-label">Net Cash Balance</div>
+            <div class="kpi-val">${formatMoney(fin.net)}</div>
+            <div class="kpi-sub">Income minus Expense</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Receivable Due</div>
+            <div class="kpi-val" style="color:var(--danger);">${formatMoney(fin.due)}</div>
+            <div class="kpi-sub">${state.bookings.length} Active Bookings/Inquiries</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Monthly Income vs Expense</span></div>
+            <canvas id="incomeExpenseCanvas" class="chart-canvas" width="520" height="240"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">8 Domestic Tour Per-Person Rates (BDT)</span></div>
+            <canvas id="packageRatesCanvas" class="chart-canvas" width="520" height="240"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Recent Bookings &amp; Inquiries</span>
+            <button type="button" class="btn-outline" onclick="switchTamsSection('bookings')">View All</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Type</th><th>Customer</th><th>Details</th><th class="num">Total</th><th class="num">Paid</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                ${state.bookings.slice(0, 6).map(b => `
+                  <tr>
+                    <td><strong>${escapeHtml(b.id)}</strong></td>
+                    <td>${escapeHtml(b.type)}</td>
+                    <td>${escapeHtml(b.customerName)}<br><small style="color:var(--muted);">${escapeHtml(b.phone)}</small></td>
+                    <td>${escapeHtml(b.detail)}</td>
+                    <td class="num"><strong>${formatMoney(b.amount)}</strong></td>
+                    <td class="num">${formatMoney(b.paid)}</td>
+                    <td><span class="status-badge ${statusClass(b.status)}">${escapeHtml(b.status)}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      setTimeout(drawCharts, 50);
+      return;
+    }
+
+    if (sec === "bookings") {
+      main.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Bookings &amp; Inquiries (${state.bookings.length})</h2>
+            <button type="button" class="btn-orange" onclick="openBookingModal()">+ Add Tour Booking</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Type</th><th>Customer</th><th>Detail</th><th>Date</th><th class="num">Amount</th><th class="num">Paid</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                ${state.bookings.map(b => `
+                  <tr>
+                    <td><strong>${escapeHtml(b.id)}</strong></td>
+                    <td>${escapeHtml(b.type)}</td>
+                    <td>${escapeHtml(b.customerName)}<br><small style="color:var(--muted);">${escapeHtml(b.phone)}</small></td>
+                    <td>${escapeHtml(b.detail)}</td>
+                    <td>${escapeHtml(b.travelDate)}</td>
+                    <td class="num"><strong>${formatMoney(b.amount)}</strong></td>
+                    <td class="num">${formatMoney(b.paid)}</td>
+                    <td>
+                      <select class="select" style="padding:4px 8px;font-size:12px;width:auto;" onchange="updateBookingStatus('${b.id}', this.value)">
+                        ${["Pending", "Confirmed", "Processing", "Cancelled"].map(st => `<option value="${st}" ${b.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                      </select>
+                    </td>
+                    <td>
+                      <button type="button" class="btn-danger" onclick="deleteRecord('bookings', '${b.id}')">Delete</button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (sec === "customers") {
+      main.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Customer CRM (${state.customers.length})</h2>
+            <button type="button" class="btn-primary" onclick="openCrudModal('customers')">+ Add Customer</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Name</th><th>Phone</th><th>City / Passport</th><th class="num">Total Spent</th><th class="num">Due</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                ${state.customers.map(c => `
+                  <tr>
+                    <td><strong>${escapeHtml(c.id)}</strong></td>
+                    <td><strong>${escapeHtml(c.name)}</strong><br><small style="color:var(--muted);">${escapeHtml(c.email || "")}</small></td>
+                    <td>${escapeHtml(c.phone)}</td>
+                    <td>${escapeHtml(c.city || "BD")} ${c.passport ? "• " + escapeHtml(c.passport) : ""}</td>
+                    <td class="num">${formatMoney(c.totalSpent)}</td>
+                    <td class="num" style="color:var(--danger);font-weight:700;">${formatMoney(c.due)}</td>
+                    <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="btn-outline" onclick="openCrudModal('customers', '${c.id}')">Edit</button>
+                      <button type="button" class="btn-danger" onclick="deleteRecord('customers', '${c.id}')">Delete</button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (sec === "packages") {
+      main.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Tour Packages &amp; 1-Person Rates (${state.packages.length} Domestic)</h2>
+            <button type="button" class="btn-primary" onclick="openCrudModal('packages')">+ Add Tour Package</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Package</th><th>Category</th><th>Duration</th><th class="num">1-Person Rate</th><th class="num">Sheet Total</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                ${state.packages.map(p => `
+                  <tr>
+                    <td><strong>${escapeHtml(p.name)}</strong><br><small style="color:var(--muted);">${escapeHtml(p.subtitle)}</small></td>
+                    <td>${escapeHtml(p.category)}</td>
+                    <td>${escapeHtml(p.duration)}</td>
+                    <td class="num"><strong style="color:var(--orange);">${formatMoney(p.perPersonCost)}</strong></td>
+                    <td class="num">${formatBDT(p.sheetGrandTotal)}</td>
+                    <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="btn-sky" onclick="openBreakdownModal('${p.id}')">Breakdown</button>
+                      <button type="button" class="btn-outline" onclick="openCrudModal('packages', '${p.id}')">Edit</button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (sec === "flights") {
+      main.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Flight Ticket Management</h2>
+            <button type="button" class="btn-primary" onclick="openCrudModal('flights')">+ Issue Flight Ticket</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>PNR</th><th>Passenger</th><th>Route / Airline</th><th class="num">Fare</th><th class="num">Net Profit</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                ${state.flights.map(f => `
+                  <tr>
+                    <td><strong>${escapeHtml(f.id)}</strong></td>
+                    <td><code>${escapeHtml(f.pnr)}</code></td>
+                    <td>${escapeHtml(f.passenger)}</td>
+                    <td>${escapeHtml(f.route)} • ${escapeHtml(f.airline)}</td>
+                    <td class="num">${formatMoney(f.fare)}</td>
+                    <td class="num" style="color:var(--success);font-weight:700;">${formatMoney((Number(f.fare) || 0) - (Number(f.cost) || 0))}</td>
+                    <td><span class="status-badge ${statusClass(f.status)}">${escapeHtml(f.status)}</span></td>
+                    <td><button type="button" class="btn-danger" onclick="deleteRecord('flights', '${f.id}')">Delete</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (sec === "visas") {
+      main.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Visa Processing Management</h2>
+            <button type="button" class="btn-primary" onclick="openCrudModal('visas')">+ Add Visa Case</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Applicant</th><th>Country</th><th>Visa Type</th><th class="num">Fee</th><th class="num">Paid</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                ${state.visas.map(v => `
+                  <tr>
+                    <td><strong>${escapeHtml(v.id)}</strong></td>
+                    <td>${escapeHtml(v.applicant)}</td>
+                    <td>${escapeHtml(v.country)}</td>
+                    <td>${escapeHtml(v.visaType)}</td>
+                    <td class="num">${formatMoney(v.fee)}</td>
+                    <td class="num">${formatMoney(v.paid)}</td>
+                    <td><span class="status-badge st-processing">${escapeHtml(v.status)}</span></td>
+                    <td><button type="button" class="btn-danger" onclick="deleteRecord('visas', '${v.id}')">Delete</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (sec === "hotels") {
+      main.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Hotels &amp; Transport</h2>
+            <button type="button" class="btn-primary" onclick="openCrudModal('hotels')">+ Add Hotel / Transport</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Property / Transport</th><th>Location</th><th>Room / Class</th><th class="num">Nights</th><th class="num">Rate</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                ${state.hotels.map(h => `
+                  <tr>
+                    <td><strong>${escapeHtml(h.id)}</strong></td>
+                    <td><strong>${escapeHtml(h.name)}</strong></td>
+                    <td>${escapeHtml(h.location)}</td>
+                    <td>${escapeHtml(h.roomType)}</td>
+                    <td class="num">${h.nights}</td>
+                    <td class="num">${formatMoney(h.rate)}</td>
+                    <td><span class="status-badge st-confirmed">${escapeHtml(h.status)}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (sec === "invoices") {
+      main.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Invoices, Receipts &amp; Vouchers (${state.invoices.length})</h2>
+            <button type="button" class="btn-orange" onclick="openInvoiceBuilderModal()">+ Create New Document</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Doc No</th><th>Type</th><th>Date</th><th>Customer</th><th class="num">Net Total</th><th class="num">Paid</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                ${state.invoices.map(inv => {
+                  const sub = (inv.items || []).reduce((s, it) => s + ((Number(it.qty) || 1) * (Number(it.rate) || 0)), 0);
+                  const net = Math.max(0, sub - (Number(inv.discount) || 0));
+                  return `
+                    <tr>
+                      <td><strong>${escapeHtml(inv.id)}</strong></td>
+                      <td>${escapeHtml(inv.docType)}</td>
+                      <td>${escapeHtml(inv.date)}</td>
+                      <td>${escapeHtml(inv.customerName)}</td>
+                      <td class="num"><strong>${formatMoney(net)}</strong></td>
+                      <td class="num">${formatMoney(inv.paid || 0)}</td>
+                      <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button type="button" class="btn-sky" onclick="openInvoiceViewer('${inv.id}')">View / Print</button>
+                        <button type="button" class="btn-outline" onclick="openInvoiceBuilderModal('${inv.id}')">Edit</button>
+                        <button type="button" class="btn-danger" onclick="deleteRecord('invoices', '${inv.id}')">Delete</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (sec === "accounts") {
+      main.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Accounts &amp; Financial Ledger</h2>
+            <button type="button" class="btn-primary" onclick="openCrudModal('transactions')">+ Record Income / Expense</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Date</th><th>Type</th><th>Account</th><th>Category</th><th>Party / Note</th><th class="num">Amount</th></tr>
+              </thead>
+              <tbody>
+                ${state.transactions.map(t => `
+                  <tr>
+                    <td><strong>${escapeHtml(t.id)}</strong></td>
+                    <td>${escapeHtml(t.date)}</td>
+                    <td><span class="status-badge ${t.type === "Income" ? "st-paid" : "st-due"}">${escapeHtml(t.type)}</span></td>
+                    <td>${escapeHtml(t.account)}</td>
+                    <td>${escapeHtml(t.category)}</td>
+                    <td>${escapeHtml(t.party)} — <small style="color:var(--muted);">${escapeHtml(t.note || "")}</small></td>
+                    <td class="num"><strong>${formatMoney(t.amount)}</strong></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (sec === "suppliers") {
+      main.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Suppliers &amp; Partners</h2>
+            <button type="button" class="btn-primary" onclick="openCrudModal('suppliers')">+ Add Supplier</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Supplier Name</th><th>Service</th><th>Contact</th><th class="num">Payable Balance</th></tr></thead>
+              <tbody>
+                ${state.suppliers.map(s => `
+                  <tr>
+                    <td><strong>${escapeHtml(s.id)}</strong></td>
+                    <td><strong>${escapeHtml(s.name)}</strong></td>
+                    <td>${escapeHtml(s.service)}</td>
+                    <td>${escapeHtml(s.contact)}</td>
+                    <td class="num" style="color:var(--danger);font-weight:700;">${formatMoney(s.balance)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (sec === "staff") {
+      main.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Staff &amp; HR</h2>
+            <button type="button" class="btn-primary" onclick="openCrudModal('staff')">+ Add Staff Member</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Phone</th><th class="num">Salary</th><th>Status</th></tr></thead>
+              <tbody>
+                ${state.staff.map(st => `
+                  <tr>
+                    <td><strong>${escapeHtml(st.id)}</strong></td>
+                    <td><strong>${escapeHtml(st.name)}</strong></td>
+                    <td>${escapeHtml(st.role)}</td>
+                    <td>${escapeHtml(st.phone)}</td>
+                    <td class="num">${formatMoney(st.salary)}</td>
+                    <td><span class="status-badge st-paid">${escapeHtml(st.status)}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (sec === "reports") {
+      main.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Financial &amp; Operational Reports</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-sky" onclick="exportTransactionsCSV()">Export Ledger CSV</button>
+              <button type="button" class="btn-outline" onclick="window.print()">Print View</button>
+            </div>
+          </div>
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">
+            Summary of ACS CONSULTANCY financial activity in base BDT and current display currency (${state.currency}).
+          </p>
+          <div class="kpi-grid">
+            <div class="kpi-card green"><div class="kpi-label">Gross Income</div><div class="kpi-val">${formatMoney(fin.income)}</div></div>
+            <div class="kpi-card orange"><div class="kpi-label">Total Expense</div><div class="kpi-val">${formatMoney(fin.expense)}</div></div>
+            <div class="kpi-card sky"><div class="kpi-label">Net Surplus</div><div class="kpi-val">${formatMoney(fin.net)}</div></div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (sec === "audit") {
+      main.innerHTML = `
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Audit Logs</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Timestamp</th><th>Role</th><th>Action</th></tr></thead>
+              <tbody>
+                ${state.auditLogs.map(a => `
+                  <tr>
+                    <td>${escapeHtml(a.time)}</td>
+                    <td><strong>${escapeHtml(a.actor)}</strong></td>
+                    <td>${escapeHtml(a.action)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (sec === "settings") {
+      main.innerHTML = `
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">ACS CONSULTANCY Agency Settings &amp; Logo</h2></div>
+          <form onsubmit="saveAgencySettings(event)" class="form-grid" style="margin-bottom:16px;">
+            <div class="form-group"><label>Agency Name</label><input id="setAgencyName" class="input" value="${escapeHtml(state.agency.name)}" required /></div>
+            <div class="form-group"><label>Phone</label><input id="setAgencyPhone" class="input" value="${escapeHtml(state.agency.phone)}" required /></div>
+            <div class="form-group"><label>Email</label><input id="setAgencyEmail" class="input" value="${escapeHtml(state.agency.email)}" required /></div>
+            <div class="form-group"><label>Address</label><input id="setAgencyAddress" class="input" value="${escapeHtml(state.agency.address)}" required /></div>
+            <div class="form-group"><label>Custom Brand Logo Image (Optional)</label><input type="file" accept="image/*" class="input" onchange="handleCustomLogoUpload(event)" /></div>
+            <div class="form-group" style="justify-content:flex-end;flex-direction:row;align-items:flex-end;gap:8px;">
+              <button type="submit" class="btn-primary">Save Settings</button>
+              <button type="button" class="btn-outline" onclick="resetDefaultLogo()">Reset Default SVG Logo</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Backup, Restore &amp; Standalone HTML Export</h2></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn-sky" onclick="downloadJsonBackup()">Download JSON Backup</button>
+            <label class="btn-outline" style="cursor:pointer;">
+              Restore JSON Backup
+              <input type="file" accept=".json" style="display:none;" onchange="restoreJsonBackup(event)" />
+            </label>
+            <button type="button" class="btn-primary" onclick="downloadStandaloneHtml()">Download Standalone index.html</button>
+            <button type="button" class="btn-danger" onclick="resetDemoData()">Reset Factory Data</button>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  /* Charts on Canvas */
+  function drawCharts() {
+    const c1 = document.getElementById("incomeExpenseCanvas");
+    if (c1 && c1.getContext) {
+      const ctx = c1.getContext("2d");
+      const w = c1.width;
+      const h = c1.height;
+      ctx.clearRect(0, 0, w, h);
+      const fin = getFinanceTotals();
+      const maxVal = Math.max(fin.income, fin.expense, 1000);
+      const bars = [
+        { label: "Income", val: fin.income, color: "#0F9D58" },
+        { label: "Expense", val: fin.expense, color: "#FF8C00" },
+        { label: "Net Cash", val: Math.max(0, fin.net), color: "#00AEEF" }
+      ];
+      const barW = 74;
+      const gap = 56;
+      const startX = 68;
+      const baseY = h - 38;
+      const plotH = h - 72;
+
+      ctx.strokeStyle = "#CBD5E1";
+      ctx.beginPath();
+      ctx.moveTo(45, 18);
+      ctx.lineTo(45, baseY);
+      ctx.lineTo(w - 20, baseY);
+      ctx.stroke();
+
+      bars.forEach((b, i) => {
+        const bh = Math.max(6, (b.val / maxVal) * plotH);
+        const x = startX + i * (barW + gap);
+        const y = baseY - bh;
+        ctx.fillStyle = b.color;
+        ctx.fillRect(x, y, barW, bh);
+
+        ctx.fillStyle = state.theme === "dark" ? "#F1F5F9" : "#0F172A";
+        ctx.font = "bold 11px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(formatBDT(b.val), x + barW / 2, y - 6);
+        ctx.fillStyle = "#64748B";
+        ctx.fillText(b.label, x + barW / 2, baseY + 16);
+      });
+    }
+
+    const c2 = document.getElementById("packageRatesCanvas");
+    if (c2 && c2.getContext) {
+      const ctx = c2.getContext("2d");
+      const w = c2.width;
+      const h = c2.height;
+      ctx.clearRect(0, 0, w, h);
+      const maxRate = Math.max(...state.packages.map(p => p.perPersonCost), 20000);
+      const slotW = (w - 60) / state.packages.length;
+      const baseY = h - 42;
+      const plotH = h - 70;
+
+      state.packages.forEach((p, idx) => {
+        const bh = Math.max(8, (p.perPersonCost / maxRate) * plotH);
+        const bw = Math.max(18, slotW - 14);
+        const x = 44 + idx * slotW;
+        const y = baseY - bh;
+
+        ctx.fillStyle = idx % 2 === 0 ? "#1B365D" : "#00AEEF";
+        ctx.fillRect(x, y, bw, bh);
+
+        ctx.fillStyle = "#FF8C00";
+        ctx.font = "bold 9.5px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(Math.round(p.perPersonCost / 1000) + "k", x + bw / 2, y - 4);
+
+        ctx.fillStyle = "#64748B";
+        ctx.font = "9.5px Inter, sans-serif";
+        const shortName = p.name.split(" ")[0];
+        ctx.fillText(shortName, x + bw / 2, baseY + 14);
+      });
+    }
+  }
+
+  /* Generic CRUD Helpers */
+  window.openCrudModal = function (entity, editId = null) {
+    crudContext = { entity, editId };
+    const existing = editId ? (state[entity] || []).find(item => item.id === editId) : null;
+    document.getElementById("crudModalTitle").textContent = existing ? `Edit ${entity}` : `Add ${entity}`;
+    const body = document.getElementById("crudModalBody");
+
+    if (entity === "customers") {
+      body.innerHTML = `
+        <div class="form-grid">
+          <div class="form-group"><label>Name *</label><input name="name" class="input" required value="${escapeHtml(existing?.name || "")}" /></div>
+          <div class="form-group"><label>Phone *</label><input name="phone" class="input" required value="${escapeHtml(existing?.phone || "")}" /></div>
+          <div class="form-group"><label>Email</label><input name="email" class="input" value="${escapeHtml(existing?.email || "")}" /></div>
+          <div class="form-group"><label>City</label><input name="city" class="input" value="${escapeHtml(existing?.city || "Dhaka")}" /></div>
+          <div class="form-group"><label>Total Spent (BDT)</label><input name="totalSpent" type="number" class="input" value="${existing?.totalSpent || 0}" /></div>
+          <div class="form-group"><label>Due (BDT)</label><input name="due" type="number" class="input" value="${existing?.due || 0}" /></div>
+        </div>
+      `;
+    } else if (entity === "packages") {
+      body.innerHTML = `
+        <div class="form-grid">
+          <div class="form-group"><label>Package Name *</label><input name="name" class="input" required value="${escapeHtml(existing?.name || "")}" /></div>
+          <div class="form-group"><label>Subtitle *</label><input name="subtitle" class="input" required value="${escapeHtml(existing?.subtitle || "")}" /></div>
+          <div class="form-group"><label>Category</label><input name="category" class="input" value="${escapeHtml(existing?.category || "Haor & River")}" /></div>
+          <div class="form-group"><label>Duration</label><input name="duration" class="input" value="${escapeHtml(existing?.duration || "2 Days / 1 Night")}" /></div>
+          <div class="form-group"><label>1-Person Rate (BDT) *</label><input name="perPersonCost" type="number" class="input" required value="${existing?.perPersonCost || 10000}" /></div>
+          <div class="form-group"><label>Sheet Grand Total (BDT)</label><input name="sheetGrandTotal" type="number" class="input" value="${existing?.sheetGrandTotal || 60000}" /></div>
+        </div>
+      `;
+    } else if (entity === "flights") {
+      body.innerHTML = `
+        <div class="form-grid">
+          <div class="form-group"><label>PNR *</label><input name="pnr" class="input" required value="${escapeHtml(existing?.pnr || "")}" /></div>
+          <div class="form-group"><label>Passenger *</label><input name="passenger" class="input" required value="${escapeHtml(existing?.passenger || "")}" /></div>
+          <div class="form-group"><label>Route *</label><input name="route" class="input" required value="${escapeHtml(existing?.route || "DAC - CXB")}" /></div>
+          <div class="form-group"><label>Airline *</label><input name="airline" class="input" required value="${escapeHtml(existing?.airline || "Biman Bangladesh")}" /></div>
+          <div class="form-group"><label>Ticket Fare (BDT)</label><input name="fare" type="number" class="input" value="${existing?.fare || 8000}" /></div>
+          <div class="form-group"><label>Agent Cost (BDT)</label><input name="cost" type="number" class="input" value="${existing?.cost || 7200}" /></div>
+        </div>
+      `;
+    } else if (entity === "visas") {
+      body.innerHTML = `
+        <div class="form-grid">
+          <div class="form-group"><label>Applicant *</label><input name="applicant" class="input" required value="${escapeHtml(existing?.applicant || "")}" /></div>
+          <div class="form-group"><label>Country *</label><input name="country" class="input" required value="${escapeHtml(existing?.country || "")}" /></div>
+          <div class="form-group"><label>Visa Type *</label><input name="visaType" class="input" required value="${escapeHtml(existing?.visaType || "Tourist Visa")}" /></div>
+          <div class="form-group"><label>Fee (BDT)</label><input name="fee" type="number" class="input" value="${existing?.fee || 15000}" /></div>
+          <div class="form-group"><label>Paid (BDT)</label><input name="paid" type="number" class="input" value="${existing?.paid || 0}" /></div>
+          <div class="form-group"><label>Status</label><input name="status" class="input" value="${escapeHtml(existing?.status || "Processing")}" /></div>
+        </div>
+      `;
+    } else if (entity === "hotels") {
+      body.innerHTML = `
+        <div class="form-grid">
+          <div class="form-group"><label>Hotel / Transport Name *</label><input name="name" class="input" required value="${escapeHtml(existing?.name || "")}" /></div>
+          <div class="form-group"><label>Location *</label><input name="location" class="input" required value="${escapeHtml(existing?.location || "")}" /></div>
+          <div class="form-group"><label>Room / Vehicle Type</label><input name="roomType" class="input" value="${escapeHtml(existing?.roomType || "Deluxe")}" /></div>
+          <div class="form-group"><label>Nights / Days</label><input name="nights" type="number" class="input" value="${existing?.nights || 1}" /></div>
+          <div class="form-group"><label>Rate (BDT)</label><input name="rate" type="number" class="input" value="${existing?.rate || 4000}" /></div>
+          <div class="form-group"><label>Status</label><input name="status" class="input" value="${escapeHtml(existing?.status || "Reserved")}" /></div>
+        </div>
+      `;
+    } else if (entity === "transactions") {
+      body.innerHTML = `
+        <div class="form-grid">
+          <div class="form-group"><label>Type</label><select name="type" class="select"><option value="Income">Income</option><option value="Expense">Expense</option></select></div>
+          <div class="form-group"><label>Account</label><select name="account" class="select"><option value="Cash">Cash</option><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Bank Transfer">Bank Transfer</option></select></div>
+          <div class="form-group"><label>Category</label><input name="category" class="input" value="Tour Operations" /></div>
+          <div class="form-group"><label>Party *</label><input name="party" class="input" required /></div>
+          <div class="form-group"><label>Amount (BDT) *</label><input name="amount" type="number" class="input" required /></div>
+          <div class="form-group"><label>Note</label><input name="note" class="input" /></div>
+        </div>
+      `;
+    } else if (entity === "suppliers") {
+      body.innerHTML = `
+        <div class="form-grid">
+          <div class="form-group"><label>Supplier Name *</label><input name="name" class="input" required /></div>
+          <div class="form-group"><label>Service *</label><input name="service" class="input" required /></div>
+          <div class="form-group"><label>Contact *</label><input name="contact" class="input" required /></div>
+          <div class="form-group"><label>Payable Balance (BDT)</label><input name="balance" type="number" class="input" value="0" /></div>
+        </div>
+      `;
+    } else if (entity === "staff") {
+      body.innerHTML = `
+        <div class="form-grid">
+          <div class="form-group"><label>Name *</label><input name="name" class="input" required /></div>
+          <div class="form-group"><label>Role *</label><input name="role" class="input" required value="Booking Officer" /></div>
+          <div class="form-group"><label>Phone *</label><input name="phone" class="input" required /></div>
+          <div class="form-group"><label>Salary (BDT)</label><input name="salary" type="number" class="input" value="30000" /></div>
+          <div class="form-group"><label>Status</label><input name="status" class="input" value="Active" /></div>
+        </div>
+      `;
+    }
+
+    openModal("crudModal");
+  };
+
+  window.handleCrudSubmit = function (e) {
+    e.preventDefault();
+    const { entity, editId } = crudContext;
+    if (!entity || !Array.isArray(state[entity])) return;
+    const fd = new FormData(e.target);
+    const data = Object.fromEntries(fd.entries());
+
+    ["totalSpent", "due", "perPersonCost", "sheetGrandTotal", "fare", "cost", "fee", "paid", "nights", "rate", "amount", "balance", "salary"].forEach(k => {
+      if (k in data) data[k] = Number(data[k]) || 0;
+    });
+
+    if (editId) {
+      const idx = state[entity].findIndex(x => x.id === editId);
+      if (idx >= 0) {
+        state[entity][idx] = { ...state[entity][idx], ...data };
+        addAuditLog(`Updated ${entity} record ${editId}`);
+      }
+    } else {
+      const prefix = entity.slice(0, 3).toUpperCase();
+      const newRec = {
+        id: `${prefix}-${Date.now().toString().slice(-4)}`,
+        date: new Date().toISOString().slice(0, 10),
+        items: existingOrDefaultPkgItems(data),
+        highlights: ["ACS CONSULTANCY Managed Tour", "Verified Per-Person Pricing"],
+        gradient: "linear-gradient(135deg, #1B365D 0%, #00AEEF 100%)",
+        ...data
+      };
+      state[entity].unshift(newRec);
+      addAuditLog(`Added new ${entity} record ${newRec.id}`);
+    }
+
+    saveState();
+    closeModal("crudModal");
+    renderAll();
+    showToast("Record saved successfully!", "success");
+  };
+
+  function existingOrDefaultPkgItems(data) {
+    if (!data.perPersonCost) return [];
+    return [{ category: "Package", desc: data.name || "Tour Package", unitCost: Number(data.perPersonCost) || 0, qty: 1, totalCost: Number(data.perPersonCost) || 0, remarks: "Per Person" }];
+  }
+
+  window.updateBookingStatus = function (id, status) {
+    const b = state.bookings.find(x => x.id === id);
+    if (!b) return;
+    b.status = status;
+    addAuditLog(`Changed booking ${id} status to ${status}`);
+    saveState();
+    showToast(`Booking ${id} marked as ${status}`);
+  };
+
+  window.deleteRecord = function (entity, id) {
+    if (!Array.isArray(state[entity])) return;
+    state[entity] = state[entity].filter(x => x.id !== id);
+    addAuditLog(`Deleted ${entity} record ${id}`);
+    saveState();
+    renderAll();
+    showToast("Record removed");
+  };
+
+  /* Role Switcher */
+  window.openRoleModal = function () {
+    document.getElementById("roleSelectInput").value = state.activeRole;
+    openModal("roleModal");
+  };
+
+  window.applyRoleSwitch = function () {
+    const role = document.getElementById("roleSelectInput").value;
+    const pin = document.getElementById("rolePinInput").value;
+    if (pin !== state.rolePin) {
+      showToast("Incorrect PIN (default is 1234)", "error");
+      return;
+    }
+    state.activeRole = role;
+    addAuditLog(`Switched active role to ${role}`);
+    saveState();
+    updateBadges();
+    closeModal("roleModal");
+    showToast(`Active role: ${role}`, "success");
+  };
+
+  /* Notifications */
+  window.openNotificationsModal = function () {
+    const body = document.getElementById("notificationsListBody");
+    if (!state.notifications.length) {
+      body.innerHTML = `<p style="color:var(--muted);">No notifications.</p>`;
+    } else {
+      body.innerHTML = state.notifications.map(n => `
+        <div style="padding:10px 12px;border-bottom:1px solid var(--border);opacity:${n.read ? 0.65 : 1};">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span>${escapeHtml(n.title)}</span>
+            <small style="color:var(--muted);font-weight:400;">${escapeHtml(n.time)}</small>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">${escapeHtml(n.text)}</div>
+        </div>
+      `).join("");
+    }
+    openModal("notificationsModal");
+  };
+
+  window.markAllNotificationsRead = function () {
+    state.notifications.forEach(n => { n.read = true; });
+    saveState();
+    updateBadges();
+    openNotificationsModal();
+  };
+
+  /* Settings, Backup & Standalone Download */
+  window.saveAgencySettings = function (e) {
+    e.preventDefault();
+    state.agency.name = document.getElementById("setAgencyName").value.trim() || "ACS CONSULTANCY";
+    state.agency.phone = document.getElementById("setAgencyPhone").value.trim();
+    state.agency.email = document.getElementById("setAgencyEmail").value.trim();
+    state.agency.address = document.getElementById("setAgencyAddress").value.trim();
+    addAuditLog("Updated ACS CONSULTANCY agency settings");
+    saveState();
+    renderBrandLogos();
+    showToast("Agency settings saved!", "success");
+  };
+
+  window.handleCustomLogoUpload = function (e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      state.agency.customLogoDataUrl = ev.target.result;
+      addAuditLog("Uploaded custom agency logo");
+      saveState();
+      renderBrandLogos();
+      showToast("Custom logo applied!", "success");
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.resetDefaultLogo = function () {
+    state.agency.customLogoDataUrl = "";
+    addAuditLog("Restored default ACS CONSULTANCY SVG logo");
+    saveState();
+    renderBrandLogos();
+    showToast("Default ACS CONSULTANCY SVG logo restored");
+  };
+
+  window.downloadJsonBackup = function () {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    triggerDownload(blob, `ACS_CONSULTANCY_Backup_${new Date().toISOString().slice(0, 10)}.json`);
+    showToast("JSON backup downloaded", "success");
+  };
+
+  window.restoreJsonBackup = function (e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      try {
+        const imported = JSON.parse(ev.target.result);
+        state = { ...createInitialState(), ...imported };
+        saveState();
+        renderAll();
+        showToast("Backup restored!", "success");
+      } catch (err) {
+        showToast("Invalid JSON backup file", "error");
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  window.downloadStandaloneHtml = function () {
+    const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+    triggerDownload(blob, "index.html");
+    showToast("Standalone index.html downloaded", "success");
+  };
+
+  window.resetDemoData = function () {
+    state = createInitialState();
+    saveState();
+    renderAll();
+    showToast("Factory data restored", "success");
+  };
+
+  window.exportTransactionsCSV = function () {
+    const rows = [["ID", "Date", "Type", "Account", "Category", "Party", "Amount_BDT", "Note"]];
+    state.transactions.forEach(t => {
+      rows.push([t.id, t.date, t.type, t.account, t.category, t.party, t.amount, t.note || ""]);
+    });
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    triggerDownload(new Blob([csv], { type: "text/csv;charset=utf-8" }), "ACS_CONSULTANCY_Ledger.csv");
+    showToast("Ledger CSV exported", "success");
+  };
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  /* Modal Open/Close & Helpers */
+  window.openModal = function (id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add("open");
+  };
+
+  window.closeModal = function (id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("open");
+  };
+
+  document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+    backdrop.addEventListener("click", e => {
+      if (e.target === backdrop) backdrop.classList.remove("open");
+    });
+  });
+
+  function statusClass(st) {
+    const s = String(st || "").toLowerCase();
+    if (["paid", "approved", "confirmed", "issued", "active", "reserved"].includes(s)) return "st-paid";
+    if (["due", "cancelled", "rejected"].includes(s)) return "st-due";
+    return "st-pending";
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function updateBadges() {
+    const unread = state.notifications.filter(n => !n.read).length;
+    const badge = document.getElementById("notifCountBadge");
+    if (badge) badge.textContent = String(unread);
+
+    const roleEl = document.getElementById("activeRoleName");
+    if (roleEl) roleEl.textContent = state.activeRole;
+
+    const bkPill = document.getElementById("navBookingCount");
+    if (bkPill) bkPill.textContent = String(state.bookings.length);
+
+    const cuPill = document.getElementById("navCustomerCount");
+    if (cuPill) cuPill.textContent = String(state.customers.length);
+  }
+
+  /* PWA Install Prompt */
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = document.getElementById("installPwaBtn");
+    if (btn) btn.style.display = "inline-flex";
+  });
+
+  window.installPWA = async function () {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    document.getElementById("installPwaBtn").style.display = "none";
+  };
+
+  function renderAll() {
+    applyTheme();
+    renderBrandLogos();
+    populatePackageDropdowns();
+    renderPublicPackages();
+    renderIntlPackages();
+    renderServiceDesk();
+    updateBadges();
+    if (state.appMode === "admin") {
+      renderTamsSection();
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const curSel = document.getElementById("currencySelect");
+    if (curSel) curSel.value = state.currency;
+    renderAll();
+    if (state.appMode === "admin") {
+      setAppMode("admin");
+    }
+  });
+})();
+</script>
+</body>
+</html>
